@@ -22,8 +22,8 @@ const FORCE = process.argv.includes('--force');
 
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 const MAX_BYTES = 400 * 1024;
-const TIMEOUT_S = 12;
-const CONCURRENCY = 5;
+const TIMEOUT_S = 5;
+const CONCURRENCY = 8;
 
 const TYPES = {
   'image/png': '.png',
@@ -56,6 +56,7 @@ function curlGet(url, accept) {
   try {
     const meta = execFileSync('curl', [
       '-sL',
+      '--connect-timeout', '3',
       '--max-time', String(TIMEOUT_S),
       '--max-filesize', String(MAX_BYTES),
       '-A', UA,
@@ -63,7 +64,7 @@ function curlGet(url, accept) {
       '-o', tmp,
       '-w', '%{http_code}\t%{content_type}\t%{size_download}',
       url
-    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: (TIMEOUT_S + 5) * 1000 });
+    ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: (TIMEOUT_S + 3) * 1000 });
 
     const [code, type, size] = (meta || '').split('\t');
     if (code !== '200') return null;

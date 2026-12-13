@@ -4,64 +4,378 @@
    图标不用写，tools/fetch-logos.js 按域名自动抓进 assets/logos/ */
 
 window.NAV = {
-  updated: "2026-12-13",
+  updated: "2026-12-14",
   groups: [
     {
-      name: "开发",
-      note: "天天开的",
+      name: "推荐",
+      note: "先看这几个",
       subs: [
-        {
-          name: "代码与托管",
-          sites: [
-            { name: "GitHub", url: "https://github.com", desc: "代码和 issue 都在这儿，建站也是从这儿推的", tags: ["git", "仓库"] },
-            { name: "Cloudflare", url: "https://dash.cloudflare.com", desc: "域名、Pages、D1 一个后台管完", tags: ["域名", "部署"] }
-          ]
-        },
-        {
-          name: "文档",
-          sites: [
-            { name: "MDN", url: "https://developer.mozilla.org", desc: "查 API 比搜博客准，中文有些页没翻", tags: ["前端", "api"] },
-            { name: "Can I use", url: "https://caniuse.com", desc: "新特性能不能上，先查再写", tags: ["兼容性"] }
-          ]
-        }
+        { name: "常用", sites: [
+          { name: "Dribbble", url: "https://dribbble.com/", desc: "全球UI设计师作品分享平台" },
+          { name: "Behance", url: "https://behance.net/", desc: "Adobe旗下的设计师交流平台，来自世界各地的设计师在这里分享自己的作品" },
+          { name: "UI中国", url: "http://www.ui.cn/", desc: "图形交互与界面设计交流、作品展示、学习平台" },
+          { name: "站酷", url: "http://www.zcool.com.cn/", desc: "中国人气设计师互动平台" },
+          { name: "Pinterest", url: "https://www.pinterest.com/", desc: "全球美图收藏采集站" },
+          { name: "花瓣", url: "http://huaban.com/", desc: "收集灵感,保存有用的素材" },
+          { name: "Medium", url: "https://medium.com/", desc: "高质量设计文章" },
+          { name: "优设", url: "http://www.uisdc.com/", desc: "设计师交流学习平台" },
+          { name: "Producthunt", url: "https://www.producthunt.com/", desc: "发现新鲜有趣的产品" },
+          { name: "Youtube", url: "https://www.youtube.com/", desc: "全球最大的学习分享平台" },
+          { name: "Google", url: "https://www.google.com/", desc: "全球最大的UI学习分享平台" },
+          { name: "咕噜素材", url: "https://www.gulusucai.com/", desc: "质量很高的设计素材网站（推荐）" },
+          { name: "设计周刊", url: "https://www.shejizhoukan.com/", desc: "最新设计资讯（每天更新）" },
+          { name: "字体仓库", url: "https://www.ziticangku.com/", desc: "最全的免费商用字体库" },
+          { name: "电鸭社区", url: "https://eleduck.com/", desc: "国内最早的远程工作社区，也是互联网工作者们的聚集地，非常适合设计开发小伙伴关注" },
+          { name: "语雀", url: "https://www.yuque.com/", desc: "专业的云端知识库" },
+          { name: "QQ 邮箱", url: "http://mail.qq.com/", desc: "腾讯 QQ 邮箱" },
+          { name: "开源中国", url: "https://www.oschina.net/", desc: "中文开源技术交流社区" },
+          { name: "公众号平台", url: "https://mp.weixin.qq.com/", desc: "再小的个体也有自己的品牌" },
+          { name: "搜狗微信", url: "https://weixin.sogou.com/", desc: "搜狗微信搜索，一搜即达" },
+          { name: "知乎", url: "https://www.zhihu.com/", desc: "知乎社区" },
+          { name: "V2EX", url: "https://www.v2ex.com/", desc: "V2EX 创意工作者的社区" },
+          { name: "关注我们", url: "https://www.bioitee.com", desc: "微信公众号：BioIT 爱好者" },
+        ] }
       ]
     },
     {
-      name: "AI",
-      note: "查和用",
+      name: "设计",
+      note: "图、字、色、灵感",
       subs: [
-        {
-          name: "对话",
-          sites: [
-            { name: "DeepSeek", url: "https://chat.deepseek.com", desc: "便宜，长文本能吞", tags: ["国内"] },
-            { name: "Kimi", url: "https://kimi.moonshot.cn", desc: "长文档丢进去让它读", tags: ["国内", "长文本"] }
-          ]
-        },
-        {
-          name: "模型与数据",
-          sites: [
-            { name: "Hugging Face", url: "https://huggingface.co", desc: "模型和数据集，下之前先看 license", tags: ["模型"] }
-          ]
-        }
+        { name: "资源", sites: [
+          { name: "Freebiesbug", url: "https://freebiesbug.com/", desc: "Hand-picked resources for web designer and developers, constantly updated" },
+          { name: "Freebie Supply", url: "https://freebiesupply.com/", desc: "Free Resources For Designers" },
+          { name: "云瑞", url: "https://www.yrucd.com/", desc: "优秀设计资源的分享网站" },
+          { name: "稀土区", url: "https://xituqu.com/", desc: "优质设计开发资源分享" },
+          { name: "ui8", url: "https://ui8.net/", desc: "UI Kits, Wireframe Kits, Templates, Icons and More" },
+          { name: "uplabs", url: "https://www.uplabs.com/", desc: "Daily resources for product designers & developers" },
+          { name: "UIkit.me", url: "http://www.uikit.me/", desc: "最便捷新鲜的uikit资源下载网站" },
+          { name: "Fribbble", url: "http://www.fribbble.com/", desc: "Free PSD files and other free design resources by Dribbblers" },
+          { name: "PrincipleRepo", url: "http://principlerepo.com/", desc: "Free, High Quality Principle Resources" },
+          { name: "Designmodo", url: "https://designmodo.com/", desc: "Web Design Blog and Shop" },
+          { name: "Sketch", url: "https://sketchapp.com/", desc: "The digital design toolkit" },
+          { name: "Sketch Measure", url: "http://utom.design/measure/", desc: "Friendly user interface offers you a more intuitive way of making marks" },
+          { name: "Sketch App Sources", url: "https://www.sketchappsources.com/", desc: "Free design resources and plugins - Icons, UI Kits, Wireframes, iOS, Android Templates for Sketch" },
+          { name: "Sketch.im", url: "http://www.sketch.im/", desc: "Sketch 相关资源汇聚" },
+          { name: "Sketch Hunt", url: "http://sketchhunt.com/", desc: "Sketch Hunt is an independent blog sharing gems in learning, plugins & design tools for fans of Sketch app" },
+          { name: "Sketch中文网", url: "http://www.sketchcn.com/", desc: "分享最新的Sketch中文手册" },
+          { name: "Awesome Sketch Plugins", url: "https://awesome-sket.ch/", desc: "A collection of really useful Sketch plugins" },
+          { name: "Sketchcasts", url: "https://www.sketchcasts.net/", desc: "Learn Sketch Train your design skills with a weekly video tutorial" },
+          { name: "invisionapp", url: "https://www.invisionapp.com/", desc: "Powerful design prototyping tools" },
+          { name: "marvelapp", url: "https://marvelapp.com/", desc: "Simple design, prototyping and collaboration" },
+          { name: "Muse CC", url: "https://creative.adobe.com/zh-cn/products/download/muse", desc: "无需利用编码即可进行网站设计" },
+          { name: "figma", url: "https://www.figma.com/", desc: "Design, prototype, and gather feedback all in one place with Figma" },
+          { name: "principle", url: "http://principleformac.com/", desc: "Animate Your Ideas, Design Better Apps" },
+          { name: "flinto", url: "https://www.flinto.com/", desc: "Flinto is a Mac app used by top designers around the world to create interactive and animated prototypes of their app designs" },
+          { name: "framer", url: "https://framer.com/", desc: "Design everything from detailed icons to high-fidelity interactions—all in one place" },
+          { name: "ProtoPie", url: "http://www.protopie.cn/", desc: "高保真交互原型设计" },
+          { name: "Little Big Details", url: "http://littlebigdetails.com/", desc: "Little Big Details is a curated collection of the finer details of design, updated every day" },
+          { name: "Smashing Magazine", url: "https://www.smashingmagazine.com/category/user-experience", desc: "Below you’ll find the best tips to take not only your UX design process but also the experiences you craft to the next level" },
+          { name: "nngroup", url: "https://www.nngroup.com/articles/", desc: "Evidence-Based User Experience Research, Training, and Consulting" },
+          { name: "Boxes and Arrows", url: "http://boxesandarrows.com/", desc: "Boxes and Arrows is devoted to the practice, innovation, and discussion of design; including graphic design, interaction design, information architecture and the design of business" },
+          { name: "UX Design Weekly", url: "http://uxdesignweekly.com/", desc: "get a hand picked list of the best user experience design links every week" },
+          { name: "UX Ren", url: "http://uxren.cn/", desc: "用户体验人的专业社区" },
+        ] },
+        { name: "素材", sites: [
+          { name: "wallhalla", url: "https://wallhalla.com/", desc: "Find awesome high quality wallpapers for desktop and mobile in one place" },
+          { name: "365PSD", url: "https://365psd.com/", desc: "Free PSD & Graphics, Illustrations" },
+          { name: "Medialoot", url: "https://medialoot.com/", desc: "Free & Premium Design Resources &mdash; Medialoot" },
+          { name: "千图网", url: "http://www.58pic.com/", desc: "专注免费设计素材下载的网站" },
+          { name: "千库网", url: "http://588ku.com/", desc: "免费png图片背景素材下载" },
+          { name: "我图网", url: "http://www.ooopic.com/", desc: "我图网,提供图片素材及模板下载,专注正版设计作品交易" },
+          { name: "90设计", url: "http://90sheji.com/", desc: "电商设计（淘宝美工）千图免费淘宝素材库" },
+          { name: "昵图网", url: "http://www.nipic.com/", desc: "原创素材共享平台" },
+          { name: "懒人图库", url: "http://www.lanrentuku.com/", desc: "懒人图库专注于提供网页素材下载" },
+          { name: "素材搜索", url: "http://so.ui001.com/", desc: "设计素材搜索聚合" },
+          { name: "PS饭团网", url: "http://psefan.com/", desc: "不一样的设计素材库！让自己的设计与众不同" },
+          { name: "素材中国", url: "http://www.sccnn.com/", desc: "免费素材共享平台" },
+          { name: "freepik", url: "https://www.freepik.com/", desc: "More than a million free vectors, PSD, photos and free icons" },
+          { name: "MockupZone", url: "https://mockup.zone/", desc: "Mockup Zone is an online store where you can find free and premium PSD mockup files to show your designs in a professional way" },
+          { name: "Dunnnk", url: "http://dunnnk.com/", desc: "Generate Product Mockups For Free" },
+          { name: "Graphberry", url: "http://www.graphberry.com/", desc: "Free design resources, Mockups, PSD web templates, Icons" },
+          { name: "Threed", url: "http://threed.io/", desc: "Generate 3D Mockups right in your Browser" },
+          { name: "Mockup World", url: "https://free.lstore.graphics/", desc: "The best free Mockups from the Web" },
+          { name: "pixeden", url: "https://www.pixeden.com/", desc: "free web resources and graphic design templates" },
+          { name: "For Graphic TM", url: "http://forgraphictm.com/", desc: "High Quality PSD Mockups for Graphic Designers" },
+          { name: "OfficePLUS", url: "http://www.officeplus.cn/Template/Home.shtml", desc: "OfficePLUS，微软Office官方在线模板网站" },
+          { name: "优品PPT", url: "http://www.ypppt.com/", desc: "高质量的模版，而且还有PPT图表，PPT背景图等资源" },
+          { name: "PPT+", url: "http://www.pptplus.cn/", desc: "PPT加直播、录制和分享—PPT+语音内容分享平台" },
+          { name: "PPTMind", url: "http://www.pptmind.com/", desc: "分享高端ppt模板与keynote模板的数字作品交易平台" },
+          { name: "tretars", url: "http://www.tretars.com/ppt-templates", desc: "The best free Mockups from the Web" },
+          { name: "5百丁", url: "http://ppt.500d.me/", desc: "中国领先的PPT模板共享平台" },
+          { name: "百度网盘", url: "http://pan.baidu.com/", desc: "https://pan.baidu.com/" },
+          { name: "阿里云盘", url: "https://www.aliyundrive.com/", desc: "阿里云盘，你的数字世界" },
+          { name: "天翼云盘", url: "https://cloud.189.cn/", desc: "家庭云|网盘|文件备份|资源分享" },
+          { name: "Font Awesome Icon", url: "https://fontawesome.com/icons/", desc: "The complete set of 675 icons in Font Awesome" },
+          { name: "私藏字体", url: "http://sicangziti.com/", desc: "优质字体免费下载站" },
+        ] },
+        { name: "图库", sites: [
+          { name: "Unsplash", url: "https://unsplash.com/", desc: "Beautiful, free photos" },
+          { name: "visualhunt", url: "https://visualhunt.com/", desc: "100% Free High Quality Photos" },
+          { name: "librestock", url: "https://librestock.com/", desc: "65,084 high quality do-what-ever-you-want stock photos" },
+          { name: "pixabay", url: "https://pixabay.com/", desc: "可在任何地方使用的免费图片和视频" },
+          { name: "SplitShire", url: "https://www.splitshire.com/", desc: "Free Stock Photos and Videos for commercial use" },
+          { name: "StockSnap", url: "https://stocksnap.io/", desc: "Beautiful free stock photos" },
+          { name: "albumarium", url: "http://albumarium.com/", desc: "The best place to find & share beautiful images" },
+          { name: "myphotopack", url: "https://myphotopack.com/", desc: "A free photo pack just for you. Every month" },
+          { name: "Notaselfie", url: "http://notaselfie.com/", desc: "Photos that happen along the way. You can use the images anyway you like. Have fun" },
+          { name: "papers", url: "http://papers.co/", desc: "Wallpapers Every Hour!Hand collected :)" },
+          { name: "stokpic", url: "http://stokpic.com/", desc: "Free Stock Photos For Commercial Use" },
+          { name: "55mm", url: "https://55mm.co/visuals", desc: "Use our FREE photos to tell your story" },
+          { name: "thestocks", url: "http://thestocks.im/", desc: "Use our FREE photos to tell your story" },
+          { name: "freenaturestock", url: "http://freenaturestock.com/", desc: "Exclusive mindblowing freebies for designers and developers" },
+          { name: "negativespace", url: "https://negativespace.co/", desc: "Beautiful, High-Resolution Free Stock Photos" },
+          { name: "gratisography", url: "https://gratisography.com/", desc: "Free high-resolution pictures you can use on your personal and commercial projects, free of copyright restrictions" },
+          { name: "imcreator", url: "http://imcreator.com/free", desc: "A curated collection of free web design resources, all for commercial use" },
+          { name: "lifeofpix", url: "http://www.lifeofpix.com/", desc: "Free high resolution photography" },
+          { name: "skitterphoto", url: "https://skitterphoto.com/", desc: "Free Stock Photos for Creative Professionals" },
+          { name: "mmtstock", url: "https://mmtstock.com/", desc: "Free photos for commercial use" },
+          { name: "magdeleine", url: "https://magdeleine.co/browse/", desc: "HAND-PICKED FREE PHOTOS FOR YOUR INSPIRATION" },
+          { name: "jeshoots", url: "http://jeshoots.com/", desc: "New Free Photos & Mockups in to your Inbox" },
+          { name: "hdwallpapers", url: "https://www.hdwallpapers.net", desc: "High Definition Wallpapers & Desktop Backgrounds" },
+          { name: "publicdomainarchive", url: "http://publicdomainarchive.com/", desc: "New 100% Free Stock Photos. Every. Single. Week" },
+        ] },
+        { name: "灵感", sites: [
+          { name: "Pttrns", url: "https://www.pttrns.com/", desc: "Check out the finest collection of design patterns, resources, mobile apps and inspiration" },
+          { name: "Collect UI", url: "http://collectui.com/", desc: "Daily inspiration collected from daily ui archive and beyond" },
+          { name: "UI uigreat", url: "http://ui.uigreat.com/", desc: "APP界面截图参考" },
+          { name: "Android Niceties", url: "http://androidniceties.tumblr.com/", desc: "A collection of screenshots encompassing some of the most beautiful looking Android apps" },
+          { name: "Awwwards", url: "https://www.awwwards.com/", desc: "Awwwards are the Website Awards that recognize and promote the talent and effort of the best developers, designers and web agencies in the world" },
+          { name: "CSS Design Awards", url: "https://www.cssdesignawards.com/", desc: "Website Awards & Inspiration - CSS Gallery" },
+          { name: "The FWA", url: "https://thefwa.com/", desc: "FWA - showcasing innovation every day since 2000" },
+          { name: "Ecommercefolio", url: "http://www.ecommercefolio.com/", desc: "Only the Best Ecommerce Design Inspiration" },
+          { name: "Lapa", url: "http://www.lapa.ninja/", desc: "The best landing page design inspiration from around the web" },
+          { name: "Reeoo", url: "http://reeoo.com/", desc: "web design inspiration and website gallery" },
+          { name: "Designmunk", url: "https://designmunk.com/", desc: "Best Homepage Design Inspiration" },
+          { name: "Best Websites Gallery", url: "https://bestwebsite.gallery/", desc: "Website Showcase Inspiration | Best Websites Gallery" },
+          { name: "Pages", url: "http://www.pages.xyz/", desc: "Curated directory of the best Pages" },
+          { name: "SiteSee", url: "https://sitesee.co/", desc: "SiteSee is a curated gallery of beautiful, modern websites collections" },
+          { name: "Site Inspire", url: "https://www.siteinspire.com/", desc: "A CSS gallery and showcase of the best web design inspiration" },
+          { name: "WebInspiration", url: "http://web.uedna.com/", desc: "网页设计欣赏,全球顶级网页设计" },
+          { name: "navnav", url: "http://navnav.co/", desc: "A ton of CSS, jQuery, and JavaScript responsive navigation examples, demos, and tutorials from all over the web" },
+          { name: "Really Good UX", url: "https://www.reallygoodux.io/", desc: "A library of screenshots and examples of really good UX. Brought to you by" },
+          { name: "photoshop", url: "https://www.adobe.com/cn/products/photoshop.html", desc: "Photoshop不需要解释" },
+          { name: "Affinity Designer", url: "https://affinity.serif.com/", desc: "专业创意软件" },
+          { name: "cinema-4d", url: "https://www.maxon.net/en/products/cinema-4d/overview/", desc: "Cinema 4D is the perfect package for all 3D artists who want to achieve breathtaking results fast and hassle-free" },
+          { name: "3ds-max", url: "https://www.autodesk.com/products/3ds-max/overview", desc: "3D modeling, animation, and rendering software" },
+          { name: "Blender", url: "https://www.blender.org/", desc: "Blender is the free and open source 3D creation suite" },
+        ] },
+        { name: "图标", sites: [
+          { name: "Iconfinder", url: "https://www.iconfinder.com", desc: "2,100,000+ free and premium vector icons" },
+          { name: "iconfont", url: "http://www.iconfont.cn/", desc: "阿里巴巴矢量图标库" },
+          { name: "iconmonstr", url: "https://iconmonstr.com/", desc: "Free simple icons for your next project" },
+          { name: "Icon Archive", url: "http://www.iconarchive.com/", desc: "Search 590,912 free icons" },
+          { name: "FindIcons", url: "https://findicons.com/", desc: "Search through 300,000 free icons" },
+          { name: "IcoMoonApp", url: "https://icomoon.io/app/", desc: "Icon Font, SVG, PDF & PNG Generator" },
+          { name: "easyicon", url: "http://www.easyicon.net/", desc: "PNG、ICO、ICNS格式图标搜索、图标下载服务" },
+          { name: "flaticon", url: "https://www.flaticon.com/", desc: "634,000+ Free vector icons in SVG, PSD, PNG, EPS format or as ICON FONT" },
+          { name: "UICloud", url: "http://ui-cloud.com/", desc: "The largest user interface design database in the world" },
+          { name: "Material icons", url: "https://material.io/icons/", desc: "Access over 900 material system icons, available in a variety of sizes and densities, and as a web font" },
+          { name: "ion icons", url: "http://ionicons.com/", desc: "The premium icon font for Ionic Framework" },
+          { name: "Simpleline Icons", url: "http://simplelineicons.com/", desc: "Simple line Icons pack" },
+          { name: "Iconsfeed", url: "http://www.iconsfeed.com/", desc: "iOS icons gallery" },
+          { name: "iOS Icon Gallery", url: "http://iosicongallery.com/", desc: "Showcasing beautiful icon designs from the iOS App Store" },
+          { name: "World Vector Logo", url: "https://worldvectorlogo.com/", desc: "Brand logos free to download" },
+          { name: "Instant Logo Search", url: "http://instantlogosearch.com/", desc: "Search & download thousands of logos instantly" },
+        ] },
+        { name: "团队", sites: [
+          { name: "Airbnb Design", url: "https://airbnb.design", desc: "Airbnb Design" },
+          { name: "Facebook Design", url: "http://facebook.design/", desc: "Facebook Design" },
+          { name: "Google Design", url: "https://design.google/", desc: "Google Design" },
+          { name: "eico design", url: "http://eicodesign.com/", desc: "数字化咨询与产品专家" },
+          { name: "nice design", url: "http://www.niceui.cn/", desc: "nicedesign奈思设计是领先的用户体验设计与互联网品牌建设公司" },
+          { name: "腾讯CDC", url: "http://cdc.tencent.com/", desc: "腾讯CDC关注于互联网视觉设计、交互设计、用户研究、前端开发" },
+          { name: "TGideas", url: "http://tgideas.qq.com/", desc: "TGideas隶属于腾讯公司互动娱乐业务系统的专业推广类设计团队" },
+          { name: "ISUX", url: "https://isux.tencent.com/", desc: "腾讯社交用户体验设计部" },
+          { name: "MXD", url: "http://mxd.tencent.com/", desc: "腾讯MIG无线互联网事业群设计团队" },
+          { name: "Aliued", url: "http://www.aliued.com/", desc: "阿里巴巴国际UED团队" },
+          { name: "U一点", url: "http://www.aliued.cn/", desc: "阿里巴巴（中国站）用户体验设计部博客U一点设计 UED团队" },
+          { name: "网易uedc", url: "http://uedc.163.com/", desc: "网易用户体验设计中心（User Experience Design Center）" },
+          { name: "百度用户体验中心", url: "http://ued.baidu.com/", desc: "百度用户体验中心" },
+          { name: "京东设计中心", url: "http://jdc.jd.com/", desc: "京东设计中心" },
+          { name: "百度企业产品用户体验中心", url: "http://eux.baidu.com/", desc: "百度企业产品用户体验中心" },
+          { name: "携程设计委员会", url: "http://ued.ctrip.com/", desc: "携程设计委员会-Ctrip Design Committee" },
+        ] },
+        { name: "配色", sites: [
+          { name: "khroma", url: "http://khroma.co/generator/", desc: "Khroma is the fastest way to discover, search, and save color combos you'll want to use" },
+          { name: "uigradients", url: "https://uigradients.com", desc: "Beautiful colored gradients" },
+          { name: "gradients", url: "http://gradients.io/", desc: "Curated gradients for designers and developers" },
+          { name: "Coolest", url: "https://webkul.github.io/coolhue/", desc: "Coolest handpicked Gradient Hues for your next super ⚡ amazing stuff" },
+          { name: "webgradients", url: "https://webgradients.com/", desc: "WebGradients is a free collection of 180 linear gradients that you can use as content backdrops in any part of your website" },
+          { name: "grabient", url: "https://www.grabient.com/", desc: "2017 Grabient by unfold" },
+          { name: "thedayscolor", url: "http://www.thedayscolor.com/", desc: "The daily color digest" },
+          { name: "flatuicolors", url: "http://flatuicolors.com/", desc: "Copy Paste Color Pallette from Flat UI Theme" },
+          { name: "coolors", url: "https://coolors.co/", desc: "The super fast color schemes generator" },
+          { name: "colorhunt", url: "http://www.colorhunt.co/", desc: "Beautiful Color Palettes" },
+          { name: "Adobe Color CC", url: "https://color.adobe.com/zh/create/color-wheel", desc: "Create color schemes with the color wheel or browse thousands of color combinations from the Color community" },
+          { name: "flatuicolorpicker", url: "http://www.flatuicolorpicker.com/", desc: "Best Flat Colors For UI Design" },
+          { name: "trianglify", url: "http://qrohlf.com/trianglify-generator/", desc: "Trianglify Generator" },
+          { name: "klart", url: "https://klart.co/colors/", desc: "Beautiful colors and designs to your inbox every week" },
+          { name: "vanschneider", url: "http://www.vanschneider.com/colors", desc: "Color Claim was created in 2012 by Tobias van Schneider with the goal to collect & combine unique colors for my future projects" },
+        ] },
+        { name: "字体", sites: [
+          { name: "Google Font", url: "https://fonts.google.com/", desc: "Making the web more beautiful, fast, and open through great typography" },
+          { name: "Typekit", url: "https://typekit.com/", desc: "Quality fonts from the world’s best foundries" },
+          { name: "方正字库", url: "http://www.foundertype.com/", desc: "方正字库官方网站" },
+          { name: "字体传奇网", url: "http://ziticq.com/", desc: "中国首个字体品牌设计师交流网" },
+          { name: "Fontsquirrel", url: "https://www.fontsquirrel.com/", desc: "FREE fonts for graphic designers" },
+          { name: "Urban Fonts", url: "https://www.urbanfonts.com/", desc: "Download Free Fonts and Free Dingbats" },
+          { name: "Lost Type", url: "http://www.losttype.com/", desc: "Lost Type is a Collaborative Digital Type Foundry" },
+          { name: "FONTS2U", url: "https://fonts2u.com/", desc: "Download free fonts for Windows and Macintosh" },
+          { name: "Fontex", url: "http://www.fontex.org/", desc: "Free Fonts to Download + Premium Typefaces" },
+          { name: "FontM", url: "http://fontm.com/", desc: "Free Fonts" },
+          { name: "My Fonts", url: "http://www.myfonts.com/", desc: "Fonts for Print, Products & Screens" },
+          { name: "Da Font", url: "https://www.dafont.com/", desc: "Archive of freely downloadable fonts" },
+          { name: "OnlineWebFonts", url: "https://www.onlinewebfonts.com/", desc: "WEB Free Fonts for Windows and Mac / Font free Download" },
+          { name: "Abstract Fonts", url: "http://www.abstractfonts.com/", desc: "Abstract Fonts (13,866 free fonts)" },
+        ] },
+        { name: "学习", sites: [
+          { name: "Photoshop Lady", url: "http://www.photoshoplady.com/", desc: "Your Favourite Photoshop Tutorials in One Place" },
+          { name: "doyoudo", url: "http://doyoudo.com/", desc: "创意设计软件学习平台" },
+          { name: "没位道", url: "http://www.c945.com/web-ui-tutorial/", desc: "WEB UI免费视频公开课" },
+          { name: "慕课网", url: "https://www.imooc.com/", desc: "程序员的梦工厂（有UI课程）" },
+          { name: "Web Design Ledger", url: "https://webdesignledger.com", desc: "Web Design Blog" },
+          { name: "UX Coffee", url: "http://uxcoffee.co/", desc: "《UX Coffee 设计咖》是一档关于用户体验的播客节目。我们邀请来自硅谷和国内的学者和职人来聊聊「产品设计」、「用户体验」和「个人成长」" },
+          { name: "Anyway.FM", url: "https://anyway.fm/", desc: "设计杂谈 • UI 设计师 JJ 和 Leon 主播的设计播客" },
+          { name: "异能电台", url: "https://www.yineng.fm", desc: "将全宇宙设计师的故事讲给你听" },
+        ] },
+        { name: "规范", sites: [
+          { name: "Design Guidelines", url: "http://designguidelines.co/", desc: "Design Guidelines &mdash; The way products are built" },
+          { name: "Awesome design systems", url: "https://github.com/alexpate/awesome-design-systems", desc: "A collection of awesome design systems" },
+          { name: "Human Interface Guidelines", url: "https://developer.apple.com/ios/human-interface-guidelines", desc: "Human Interface Guidelines iOS" },
+          { name: "Photoshop Etiquette", url: "http://viggoz.com/photoshopetiquette/", desc: "PS礼仪-WEB设计指南" },
+        ] }
       ]
     },
     {
       name: "工具",
-      note: "一次性的活",
+      note: "打开就用的",
       subs: [
-        {
-          name: "图片",
-          sites: [
-            { name: "TinyPNG", url: "https://tinypng.com", desc: "压图，一次二十张以内", tags: ["压缩"] },
-            { name: "Squoosh", url: "https://squoosh.app", desc: "要调质量参数就用它，TinyPNG 不给调", tags: ["压缩"] }
-          ]
-        },
-        {
-          name: "文本",
-          sites: [
-            { name: "Regex101", url: "https://regex101.com", desc: "正则写到不确定就贴进来", tags: ["正则"] }
-          ]
-        }
+        { name: "在线", sites: [
+          { name: "tinypng", url: "https://tinypng.com/", desc: "Optimize your images with a perfect balance in quality and file size" },
+          { name: "goqr", url: "http://goqr.me/", desc: "create QR codes for free (Logo, T-Shirt, vCard, EPS)" },
+          { name: "ezgif", url: "https://ezgif.com", desc: "simple online GIF maker and toolset for basic animated GIF editing" },
+          { name: "Android 9 patch", url: "http://inloop.github.io/shadow4android/", desc: "Android 9-patch shadow generator fully customizable shadows" },
+          { name: "screen sizes", url: "http://screensiz.es/", desc: "Viewport Sizes and Pixel Densities for Popular Devices" },
+          { name: "svgomg", url: "https://jakearchibald.github.io/svgomg/", desc: "SVG在线压缩平台" },
+          { name: "稿定抠图", url: "https://www.gaoding.com", desc: "免费在线抠图软件,图片快速换背景-抠白底图" },
+        ] },
+        { name: "插件", sites: [
+          { name: "wappalyzer", url: "https://www.wappalyzer.com/", desc: "Identify technology on websites" },
+          { name: "Panda", url: "http://usepanda.com/", desc: "A smart news reader built for productivity" },
+          { name: "sizzy", url: "https://sizzy.co/", desc: "A tool for developing responsive websites crazy-fast" },
+          { name: "csspeeper", url: "https://csspeeper.com/", desc: "Smart CSS viewer tailored for Designers" },
+          { name: "insight", url: "http://insight.io/", desc: "IDE-like code search and navigation, on the cloud" },
+          { name: "mustsee", url: "http://mustsee.earth/", desc: "Discover the world's most beautiful places at every opened tab" },
+        ] },
+        { name: "图片", sites: [
+          { name: "TinyPNG", url: "https://tinypng.com", desc: "压图，一次二十张以内" },
+          { name: "Squoosh", url: "https://squoosh.app", desc: "要调质量参数就用它" },
+        ] },
+        { name: "文本", sites: [
+          { name: "Regex101", url: "https://regex101.com", desc: "正则写到不确定就贴进来" },
+        ] }
+      ]
+    },
+    {
+      name: "开发",
+      note: "",
+      subs: [
+        { name: "代码与托管", sites: [
+          { name: "GitHub", url: "https://github.com", desc: "代码和 issue 都在这儿" },
+          { name: "Cloudflare", url: "https://dash.cloudflare.com", desc: "域名、Pages、D1 一个后台管完" },
+        ] },
+        { name: "文档", sites: [
+          { name: "MDN", url: "https://developer.mozilla.org", desc: "查 API 比搜博客准，中文有些页没翻" },
+          { name: "Can I use", url: "https://caniuse.com", desc: "新特性能不能上，先查再写" },
+        ] }
+      ]
+    },
+    {
+      name: "AI",
+      note: "",
+      subs: [
+        { name: "对话", sites: [
+          { name: "DeepSeek", url: "https://chat.deepseek.com", desc: "便宜，长文本能吞" },
+          { name: "Kimi", url: "https://kimi.moonshot.cn", desc: "长文档丢进去让它读" },
+        ] },
+        { name: "模型", sites: [
+          { name: "Hugging Face", url: "https://huggingface.co", desc: "模型和数据集，下之前先看 license" },
+        ] }
+      ]
+    },
+    {
+      name: "办公",
+      note: "",
+      subs: [
+        { name: "科研", sites: [
+          { name: "NCBI", url: "https://www.ncbi.nlm.nih.gov/", desc: "National Center for Biotechnology Information" },
+          { name: "Bioconda", url: "https://anaconda.org/bioconda/", desc: "\"Bioconda :: Anaconda.org.\"" },
+          { name: "CPAN", url: "https://metacpan.org/", desc: "Search the CPAN" },
+          { name: "Galaxy Project", url: "https://galaxyproject.org/", desc: "Galaxy Community Hub" },
+          { name: "R Project", url: "https://www.r-project.org/", desc: "https://www.r-project.org" },
+          { name: "Bioconductor", url: "http://www.bioconductor.org/", desc: "http://www.bioconductor.org" },
+          { name: "腾讯云", url: "https://cloud.tencent.com/", desc: "产业智变，云启未来" },
+          { name: "华为云", url: "https://www.huaweicloud.com/", desc: "提供云计算服务+智能，见未来-华为云" },
+          { name: "云筏科技", url: "https://www.cloudraft.cn/", desc: "你的生信科研好选择" },
+          { name: "极云普惠云电脑", url: "https://www.ji-cloud.cn/", desc: "云电脑-云游戏-手机变电脑软件" },
+          { name: "青椒云", url: "https://www.qingjiaocloud.com/", desc: "云桌面,一站式云电脑服务平台" },
+          { name: "有道词典", url: "https://www.youdao.com/", desc: "免费，即时的多语种在线翻译" },
+          { name: "有道翻译", url: "http://fanyi.youdao.com/", desc: "有道翻译" },
+          { name: "谷歌翻译", url: "https://translate.google.cn/", desc: "谷歌翻译" },
+          { name: "ProcessOn", url: "https://www.processon.com/", desc: "免费在线作图、实时协作" },
+        ] }
+      ]
+    },
+    {
+      name: "资讯",
+      note: "",
+      subs: [
+        { name: "社区", sites: [
+          { name: "雷锋网", url: "https://www.leiphone.com/", desc: "人工智能和智能硬件领域的互联网科技媒体" },
+          { name: "36kr", url: "http://36kr.com/", desc: "创业资讯、科技新闻" },
+          { name: "数英网", url: "https://www.digitaling.com/", desc: "数字媒体及职业招聘网站" },
+          { name: "猎云网", url: "http://www.lieyunwang.com/", desc: "互联网创业项目推荐和创业创新资讯" },
+          { name: "人人都是产品经理", url: "http://www.woshipm.com/", desc: "产品经理、产品爱好者学习交流平台" },
+          { name: "互联网早读课", url: "https://www.zaodula.com/", desc: "互联网行业深度阅读与学习平台" },
+          { name: "产品壹佰", url: "http://www.chanpin100.com/", desc: "为产品经理爱好者提供最优质的产品资讯、原创内容和相关视频课程" },
+          { name: "PMCAFF", url: "http://www.pmcaff.com/", desc: "中国第一产品经理人气组织，专注于研究互联网产品" },
+          { name: "爱运营", url: "http://www.iyunying.org/", desc: "网站运营人员学习交流，专注于网站产品运营管理、淘宝运营" },
+          { name: "鸟哥笔记", url: "http://www.niaogebiji.com/", desc: "移动互联网第一干货平台" },
+          { name: "古田路9号", url: "http://www.gtn9.com/", desc: "国内专业品牌创意平台" },
+          { name: "优阁网", url: "http://www.uigreat.com/", desc: "UI设计师学习交流社区" },
+        ] },
+        { name: "学习", sites: [
+          { name: "微信读书", url: "https://weread.qq.com/", desc: "微信读书电脑版" },
+          { name: "书栈网", url: "https://www.bookstack.cn/", desc: "IT 互联网开源编程书籍免费阅读与下载" },
+          { name: "Inoreader", url: "https://www.inoreader.com/", desc: "重新掌控你的新闻订阅源" },
+          { name: "Hacker News", url: "https://news.ycombinator.com/", desc: "一家关于计算机黑客和创业公司的社会化新闻网站" },
+          { name: "经管之家", url: "https://bbs.pinggu.org/", desc: "国内活跃的经济、管理、金融、统计在线教育和咨询网站" },
+          { name: "阮一峰的网络日志", url: "http://www.ruanyifeng.com/blog/", desc: "阮一峰，科技爱好者周刊" },
+          { name: "酷壳", url: "https://www.coolshell.cn/", desc: "酷 壳 – CoolShell" },
+        ] },
+        { name: "产品", sites: [
+          { name: "NEXT", url: "http://next.36kr.com/posts", desc: "不错过任何一个新产品" },
+          { name: "少数派", url: "https://sspai.com/", desc: "高品质数字消费指南" },
+          { name: "利器", url: "http://liqi.io/", desc: "创造者和他们的工具" },
+          { name: "Today", url: "http://today.itjuzi.com/", desc: "为身边的新产品喝彩" },
+          { name: "小众软件", url: "https://faxian.appinn.com/", desc: "在这里发现更多有趣的应用" },
+        ] }
+      ]
+    },
+    {
+      name: "娱乐",
+      note: "",
+      subs: [
+        { name: "放松", sites: [
+          { name: "腾讯视频", url: "http://v.qq.com/", desc: "腾讯视频，海量视频在线观看" },
+          { name: "优酷", url: "http://www.youku.com/", desc: "优酷 - 这个世界很酷" },
+          { name: "爱奇艺", url: "https://www.iqiyi.com/", desc: "爱奇艺在线视频" },
+          { name: "哔哩哔哩", url: "https://www.bilibili.com/", desc: "Bilibili 视频弹幕网站" },
+          { name: "QQ 音乐", url: "https://y.qq.com/", desc: "QQ 音乐，在线听歌" },
+          { name: "网易云音乐", url: "https://music.163.com/", desc: "163 网易云音乐" },
+          { name: "百度贴吧", url: "ttps://tieba.baidu.com/index.html", desc: "百度贴吧" },
+          { name: "台服战地", url: "https://ava.mangot5.com/ava/index", desc: "台服 AVA 战地之王" },
+        ] }
       ]
     }
   ]
