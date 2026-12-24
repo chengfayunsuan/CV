@@ -11,11 +11,14 @@
   var favBtn = document.getElementById('fav');
   var layout = document.getElementById('layout');
   var intro = document.getElementById('intro');
+  var homeview = document.getElementById('homeview');
+  var toolview = document.getElementById('toolview');
 
   var activeCat = null;
   var favOnly = false;
   var keyword = '';
   var favs = loadFavs();
+  var loaded = {};
 
   function loadFavs() {
     try { return JSON.parse(localStorage.getItem('cv-favs') || '[]'); } catch (e) { return []; }
@@ -23,8 +26,7 @@
   function saveFavs() {
     try { localStorage.setItem('cv-favs', JSON.stringify(favs)); } catch (e) {}
   }
-  function keyOf(t) { return (t.en || t.name) + '|' + (t.name || ''); }
-  function isFav(t) { return favs.indexOf(keyOf(t)) > -1; }
+  function isFav(t) { return favs.indexOf(t.id) > -1; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
@@ -45,21 +47,16 @@
     setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
   });
 
-  /* 侧栏折叠 */
   document.getElementById('menu').addEventListener('click', function () {
     layout.classList.toggle('collapsed');
   });
 
-  /* 提示卡关闭 */
-  try {
-    if (localStorage.getItem('cv-intro-off') === '1') intro.remove();
-  } catch (e) {}
+  try { if (localStorage.getItem('cv-intro-off') === '1') intro.remove(); } catch (e) {}
   document.getElementById('intro-close').addEventListener('click', function () {
     intro.remove();
     try { localStorage.setItem('cv-intro-off', '1'); } catch (e) {}
   });
 
-  /* 收藏筛选 */
   favBtn.addEventListener('click', function () {
     favOnly = !favOnly;
     favBtn.classList.toggle('on', favOnly);
@@ -73,7 +70,7 @@
       html += '<div class="side-cat"><h3 data-cat="' + esc(g.name) + '" class="' + on.trim() + '">' +
         ico(g.icon) + '<span>' + esc(g.name) + '</span></h3><ul>';
       (g.tools || []).forEach(function (t) {
-        html += '<li><a>' + esc(t.name) + '</a></li>';
+        html += '<li><a data-id="' + esc(t.id) + '">' + esc(t.name) + '</a></li>';
       });
       html += '</ul></div>';
     });
@@ -82,8 +79,8 @@
 
   function card(t, g) {
     var f = isFav(t);
-    return '<div class="tool">' +
-      '<button class="fav-btn' + (f ? ' on' : '') + '" type="button" data-key="' + esc(keyOf(t)) + '" title="收藏">' + ico('heart') + '</button>' +
+    return '<div class="tool" data-id="' + esc(t.id) + '">' +
+      '<button class="fav-btn' + (f ? ' on' : '') + '" type="button" data-fav="' + esc(t.id) + '" title="收藏">' + ico('heart') + '</button>' +
       '<div class="tool-top"><div class="tool-ic">' + ico(g.icon) + '</div>' +
       '<div class="tool-name"><b>' + esc(t.name) + '</b><span>' + esc(t.en || '') + '</span></div></div>' +
       '<div class="tool-desc">' + esc(t.desc || '') + (t.descEn ? '<span>' + esc(t.descEn) + '</span>' : '') + '</div>' +
@@ -126,6 +123,8 @@
   }
 
   sideEl.addEventListener('click', function (e) {
+    var a = e.target.closest('a[data-id]');
+    if (a) { location.hash = 't/' + a.getAttribute('data-id'); return; }
     var h = e.target.closest('h3');
     if (!h) return;
     var cat = h.getAttribute('data-cat');
@@ -135,14 +134,18 @@
   });
 
   gridEl.addEventListener('click', function (e) {
-    var b = e.target.closest('.fav-btn');
-    if (!b) return;
-    var k = b.getAttribute('data-key');
-    var i = favs.indexOf(k);
-    if (i < 0) favs.push(k); else favs.splice(i, 1);
-    saveFavs();
-    b.classList.toggle('on', i < 0);
-    if (favOnly) render();
+    var f = e.target.closest('.fav-btn');
+    if (f) {
+      var k = f.getAttribute('data-fav');
+      var i = favs.indexOf(k);
+      if (i < 0) favs.push(k); else favs.splice(i, 1);
+      saveFavs();
+      f.classList.toggle('on', i < 0);
+      if (favOnly) render();
+      return;
+    }
+    var c = e.target.closest('.tool[data-id]');
+    if (c) location.hash = 't/' + c.getAttribute('data-id');
   });
 
   q.addEventListener('input', function () { keyword = q.value; render(); });
@@ -150,8 +153,8 @@
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
-      q.focus();
-      q.select();
+      if (homeview.hidden) { location.hash = ''; }
+      else { q.focus(); q.select(); }
     }
     if (e.key === 'Escape' && document.activeElement === q) {
       q.value = '';
@@ -159,8 +162,72 @@
       render();
       q.blur();
     }
+    if (e.key === 'Escape' && location.hash && document.activeElement !== q) {
+      location.hash = '';
+    }
   });
+
+  /* ── 路由 ── */
+  function findTool(id) {
+    for (var i = 0; i < groups.length; i++) {
+      var tools = groups[i].tools || [];
+      for (var j = 0; j < tools.length; j++) {
+        if (tools[j].id === id) return { g: groups[i], t: tools[j] };
+      }
+    }
+    return null;
+  }
+
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
+  }
+
+  function showTool(id) {
+    var found = findTool(id);
+    if (!found) { location.hash = ''; return; }
+    var g = found.g, t = found.t;
+    homeview.hidden = true;
+    toolview.hidden = false;
+    toolview.innerHTML = '<div class="tk-page"><button class="tk-back" type="button">← 返回</button>' +
+      '<div class="tk-head"><h1>' + esc(t.name) + '<span>' + esc(t.en || '') + '</span></h1>' +
+      '<p>' + esc(t.desc || '') + '</p></div><div id="tk-body"></div></div>';
+    toolview.querySelector('.tk-back').addEventListener('click', function () { location.hash = ''; });
+    window.scrollTo(0, 0);
+
+    var body = document.getElementById('tk-body');
+    if (loaded[g.id]) { runTool(g, t, body); return; }
+    loadScript('tools/' + g.id + '.js?v=1').then(function () {
+      loaded[g.id] = true;
+      runTool(g, t, body);
+    }).catch(function () {
+      body.innerHTML = '<div class="tk-status err">工具模块加载失败</div>';
+    });
+  }
+
+  function runTool(g, t, body) {
+    var fn = window.TOOL_FNS && window.TOOL_FNS[t.id];
+    if (fn) fn(body);
+    else body.innerHTML = '<div class="tk-status err">这个工具还没实现</div>';
+  }
+
+  function route() {
+    var m = location.hash.match(/^#t\/([a-z0-9-]+)$/);
+    if (m) showTool(m[1]);
+    else {
+      homeview.hidden = false;
+      toolview.hidden = true;
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener('hashchange', route);
 
   buildSide();
   render();
+  route();
 })();
