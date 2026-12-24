@@ -104,6 +104,10 @@
       });
       if (!tools.length) return;
       total += tools.length;
+      if (!activeCat) {
+        html += '<div class="cat-row"><span>' + esc(g.name) + '</span>' +
+          (g.en ? '<em>' + esc(g.en) + '</em>' : '') + '<u>' + tools.length + '</u></div>';
+      }
       html += '<div class="grid">';
       tools.forEach(function (t) { html += card(t, g); });
       html += '</div>';
