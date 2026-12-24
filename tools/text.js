@@ -3,8 +3,8 @@ window.TOOL_FNS = window.TOOL_FNS || {};
 
 (function (F, T) {
   F['case-converter'] = function (root) {
-    var box = T.io(root, { placeholder: '输入文字', outLabel: '结果 Output' });
-    var bar = T.h('div', { class: 'tk-bar' });
+    var ctrl = T.panel('转换方式');
+    var bar = T.bar();
     function words(s) {
       return s.replace(/([a-z0-9])([A-Z])/g, '$1 $2')
         .split(/[^a-zA-Z0-9\u4e00-\u9fa5]+/).filter(Boolean);
@@ -12,7 +12,7 @@ window.TOOL_FNS = window.TOOL_FNS || {};
     var modes = [
       ['大写', function (s) { return s.toUpperCase(); }],
       ['小写', function (s) { return s.toLowerCase(); }],
-      ['驼峰', function (s) { var w = words(s); return w.map(function (x, i) {
+      ['驼峰', function (s) { return words(s).map(function (x, i) {
         return i ? x.charAt(0).toUpperCase() + x.slice(1).toLowerCase() : x.toLowerCase(); }).join(''); }],
       ['帕斯卡', function (s) { return words(s).map(function (x) {
         return x.charAt(0).toUpperCase() + x.slice(1).toLowerCase(); }).join(''); }],
@@ -20,49 +20,74 @@ window.TOOL_FNS = window.TOOL_FNS || {};
       ['短横线', function (s) { return words(s).map(function (x) { return x.toLowerCase(); }).join('-'); }],
       ['句首大写', function (s) { return s.toLowerCase().replace(/(^|[.!?]\s*)(\w)/g, function (m, p, c) { return p + c.toUpperCase(); }); }]
     ];
+    var demo = T.btn('填示例', function () { box.setIn('hello world from chengfa'); run(modes[2][1]); });
+    bar.appendChild(demo);
     modes.forEach(function (m) {
-      bar.appendChild(T.h('button', { class: 'tk-btn', type: 'button', on: { click: function () {
-        box.output.value = m[1](box.input.value);
-        T.ok(box.status);
-      } } }, m[0]));
+      bar.appendChild(T.btn(m[0], function () { run(m[1]); }));
     });
-    root.insertBefore(bar, box.wrap);
+    ctrl.body.appendChild(bar);
+
+    var box = T.io({ inLabel: '原文', outLabel: '结果', placeholder: '输入文字' });
+    var st = T.status();
+    root.appendChild(ctrl.el);
+    root.appendChild(box.wrap);
+    root.appendChild(st);
+    function run(fn) {
+      var out = fn(box.input.value);
+      box.setOut(out);
+      T.setCopy(function () { return out; }, null);
+      T.setStatus(st, '已转换', 'ok');
+    }
+    box.input.addEventListener('input', function () { run(modes[2][1]); });
   };
 
   F['line-dedup'] = function (root) {
-    var box = T.io(root, { placeholder: '每行一条', outLabel: '去重后 Output' });
-    var bar = T.h('div', { class: 'tk-bar' });
-    var keep = T.h('label', { class: 'tk-check' });
-    var trim = T.h('input', { type: 'checkbox' });
-    keep.appendChild(trim);
-    keep.appendChild(document.createTextNode(' 忽略首尾空格'));
-    var go = T.h('button', { class: 'tk-btn', type: 'button' }, '去重');
+    var ctrl = T.panel('去重选项');
+    var bar = T.bar();
+    var trim = T.chk('忽略首尾空格', false, run);
+    var demo = T.btn('填示例', function () { box.setIn('apple\nbanana\napple\n pear \npear\norange'); });
+    bar.appendChild(trim);
+    bar.appendChild(demo);
+    ctrl.body.appendChild(bar);
+    ctrl.body.appendChild(T.note('按行去重，保留第一次出现的顺序'));
+
+    var box = T.io({ inLabel: '原始行', outLabel: '去重后', placeholder: '每行一条' });
+    var st = T.status();
+    root.appendChild(ctrl.el);
+    root.appendChild(box.wrap);
+    root.appendChild(st);
+
     function run() {
       var lines = box.input.value.split(/\r?\n/);
-      var seen = Object.create(null);
-      var out = [];
+      var seen = Object.create(null), out = [];
       lines.forEach(function (l) {
-        var k = trim.checked ? l.trim() : l;
-        if (!Object.prototype.hasOwnProperty.call(seen, k)) {
-          seen[k] = 1;
-          out.push(l);
-        }
+        var k = trim.querySelector('input').checked ? l.trim() : l;
+        if (!Object.prototype.hasOwnProperty.call(seen, k)) { seen[k] = 1; out.push(l); }
       });
-      box.output.value = out.join('\n');
-      T.ok(box.status, '去掉 ' + (lines.length - out.length) + ' 行');
+      var res = out.join('\n');
+      box.setOut(res);
+      T.setCopy(function () { return res; }, null);
+      T.setStatus(st, lines.length ? '去掉 ' + (lines.length - out.length) + ' 行重复' : '', 'ok');
     }
-    go.addEventListener('click', run);
-    trim.addEventListener('change', run);
-    bar.appendChild(keep);
-    bar.appendChild(go);
-    root.insertBefore(bar, box.wrap);
+    box.input.addEventListener('input', run);
   };
 
   F['word-counter'] = function (root) {
-    var ta = T.h('textarea', { class: 'tk-ta tk-tall', placeholder: '粘贴文字', spellcheck: 'false' });
-    root.appendChild(ta);
-    var stats = T.h('div', { class: 'tk-stats' });
-    root.appendChild(stats);
+    var ctrl = T.panel('输入文字');
+    var demo = T.smallBtn('copy', '填示例', function () {
+      ta.value = 'chengfa.cv 是一个在线工具箱。\nHello world, 你好世界。';
+      run();
+    });
+    ctrl.hd.appendChild(demo);
+    var ta = T.h('textarea', { class: 'wb-ta', placeholder: '粘贴文字开始统计', spellcheck: 'false' });
+    ctrl.body.appendChild(ta);
+    root.appendChild(ctrl.el);
+
+    var out = T.panel('统计结果');
+    var st = T.stats();
+    out.body.appendChild(st.el);
+    root.appendChild(out.el);
+
     function run() {
       var s = ta.value;
       var chars = Array.from(s).length;
@@ -70,25 +95,52 @@ window.TOOL_FNS = window.TOOL_FNS || {};
       var words = (s.match(/[A-Za-z0-9_'-]+/g) || []).length;
       var lines = s ? s.split(/\r?\n/).length : 0;
       var bytes = new TextEncoder().encode(s).length;
-      stats.innerHTML = [
-        ['字符', chars], ['汉字', cjk], ['英文词', words], ['行数', lines], ['字节', bytes]
-      ].map(function (p) {
-        return '<div class="tk-stat"><b>' + p[1] + '</b><span>' + p[0] + '</span></div>';
-      }).join('');
+      st.set([['字符', chars], ['汉字', cjk], ['英文词', words], ['行数', lines], ['字节', bytes]]);
+      T.setCopy(function () {
+        return '字符 ' + chars + ' / 汉字 ' + cjk + ' / 英文词 ' + words + ' / 行数 ' + lines + ' / 字节 ' + bytes;
+      }, null);
     }
     ta.addEventListener('input', run);
     run();
   };
 
   F['text-diff'] = function (root) {
-    var box = T.io(root, { inLabel: '原文 Original', outLabel: '对比结果 Diff', placeholder: '两边各粘贴一段文字' });
-    box.input.remove();
-    var left = box.wrap.children[0];
-    var a = T.h('textarea', { class: 'tk-ta', placeholder: '原文', spellcheck: 'false' });
-    left.appendChild(a);
-    var b = T.h('textarea', { class: 'tk-ta', placeholder: '对比', spellcheck: 'false' });
-    var right = box.wrap.children[1];
-    right.insertBefore(b, right.querySelector('.tk-outbar'));
+    var ctrl = T.panel('两段文本');
+    var demo = T.btn('填示例', function () {
+      a.value = '第一行\n第二行\n第三行';
+      b.value = '第一行\n第二行改了\n第三行\n新增一行';
+      run();
+    });
+    ctrl.hd.appendChild(demo);
+    var duo = T.h('div', { class: 'wb-io' });
+    function p(label, ph) {
+      var d = T.h('div', { class: 'wb-pane' });
+      var hd = T.h('div', { class: 'wb-pane-hd' });
+      hd.appendChild(T.h('span', { class: 'wb-pane-t' }, label));
+      var ta = T.h('textarea', { class: 'wb-ta', placeholder: ph, spellcheck: 'false' });
+      d.appendChild(hd);
+      d.appendChild(ta);
+      duo.appendChild(d);
+      return ta;
+    }
+    var a = p('原文 Original', '粘贴原文'), b = p('对比 Compare', '粘贴修改后的文本');
+    ctrl.body.appendChild(duo);
+    root.appendChild(ctrl.el);
+
+    var out = T.panel('差异 Diff');
+    var st = T.status();
+    var diffPane = T.h('div', { class: 'wb-pane' });
+    var diffHd = T.h('div', { class: 'wb-pane-hd' });
+    diffHd.appendChild(T.h('span', { class: 'wb-pane-t' }, '差异标记（+ 新增 · - 删除）'));
+    var diffActs = T.h('div', { class: 'wb-pane-acts' });
+    diffActs.appendChild(T.smallBtn('copy', '复制', function () { T.copyText(diffTa.value, this); }));
+    diffHd.appendChild(diffActs);
+    var diffTa = T.h('textarea', { class: 'wb-ta', readonly: 'readonly', spellcheck: 'false' });
+    diffPane.appendChild(diffHd);
+    diffPane.appendChild(diffTa);
+    out.body.appendChild(diffPane);
+    out.body.appendChild(st);
+    root.appendChild(out.el);
 
     function lcs(x, y) {
       var m = x.length, n = y.length;
@@ -99,16 +151,18 @@ window.TOOL_FNS = window.TOOL_FNS || {};
     }
     function run() {
       var x = a.value.split(/\r?\n/), y = b.value.split(/\r?\n/);
-      var dp = lcs(x, y), i = 0, j = 0, out = [], same = 0, add = 0, del = 0;
+      var dp = lcs(x, y), i = 0, j = 0, lines = [], same = 0, add = 0, del = 0;
       while (i < x.length && j < y.length) {
-        if (x[i] === y[j]) { out.push('  ' + T.esc(x[i])); i++; j++; same++; }
-        else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push('- ' + T.esc(x[i])); i++; del++; }
-        else { out.push('+ ' + T.esc(y[j])); j++; add++; }
+        if (x[i] === y[j]) { lines.push('  ' + x[i]); i++; j++; same++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) { lines.push('- ' + x[i]); i++; del++; }
+        else { lines.push('+ ' + y[j]); j++; add++; }
       }
-      while (i < x.length) { out.push('- ' + T.esc(x[i++])); del++; }
-      while (j < y.length) { out.push('+ ' + T.esc(y[j++])); add++; }
-      box.output.value = out.join('\n');
-      T.ok(box.status, '相同 ' + same + ' · 新增 ' + add + ' · 删除 ' + del);
+      while (i < x.length) { lines.push('- ' + x[i++]); del++; }
+      while (j < y.length) { lines.push('+ ' + y[j++]); add++; }
+      var res = lines.join('\n');
+      diffTa.value = res;
+      T.setStatus(st, '相同 ' + same + ' 行 · 新增 ' + add + ' 行 · 删除 ' + del + ' 行', 'ok');
+      T.setCopy(function () { return res; }, null);
     }
     a.addEventListener('input', run);
     b.addEventListener('input', run);
@@ -116,50 +170,63 @@ window.TOOL_FNS = window.TOOL_FNS || {};
   };
 
   F['regex-tester'] = function (root) {
-    var bar = T.h('div', { class: 'tk-bar' });
-    var pat = T.h('input', { class: 'tk-input', placeholder: '正则表达式，如 \\d+' });
-    var flags = T.h('input', { class: 'tk-input tk-flags', value: 'g', placeholder: '标志 g i m s' });
+    var ctrl = T.panel('正则与标志');
+    var bar = T.bar();
+    var pat = T.inp('正则表达式，例如 \\d+ 或 [a-z]+');
+    var flags = T.h('input', { class: 'wb-input', value: 'g', placeholder: '标志', style: 'flex:0 0 84px' });
+    var demo = T.btn('填示例', function () {
+      pat.value = '\\b\\w+@\\w+\\.\\w+\\b';
+      flags.value = 'g';
+      ta.value = '联系 a@chengfa.org 或 test@example.com，无效 example@@com';
+      run();
+    });
     bar.appendChild(pat);
     bar.appendChild(flags);
-    root.appendChild(bar);
+    bar.appendChild(demo);
+    ctrl.body.appendChild(bar);
+    ctrl.body.appendChild(T.note('标志常用 g（全局）、i（忽略大小写）、m（多行）'));
 
-    var ta = T.h('textarea', { class: 'tk-ta tk-tall', placeholder: '测试文本', spellcheck: 'false' });
-    root.appendChild(ta);
-    var res = T.h('div', { class: 'tk-regex-out' });
-    root.appendChild(res);
+    var text = T.panel('测试文本');
+    var ta = T.h('textarea', { class: 'wb-ta', placeholder: '粘贴要测试的文本', spellcheck: 'false' });
+    text.body.appendChild(ta);
+    root.appendChild(ctrl.el);
+    root.appendChild(text.el);
+
+    var out = T.panel('匹配结果');
+    var st = T.status();
+    var tags = T.h('div', { class: 'wb-tags' });
+    out.body.appendChild(st);
+    out.body.appendChild(tags);
+    root.appendChild(out.el);
 
     function run() {
-      if (!pat.value) { res.innerHTML = ''; return; }
+      if (!pat.value) { T.setStatus(st, ''); tags.innerHTML = ''; T.setCopy(function () { return ''; }, null); return; }
       var re;
       try { re = new RegExp(pat.value, flags.value); }
-      catch (e) { res.innerHTML = '<div class="tk-status err">正则有误：' + T.esc(e.message) + '</div>'; return; }
-      var text = ta.value, matches = [];
+      catch (e) { T.setStatus(st, '正则有误：' + e.message, 'err'); tags.innerHTML = ''; return; }
+      var s = ta.value, matches = [];
       if (flags.value.indexOf('g') > -1) {
         var m, guard = 0;
-        while ((m = re.exec(text)) !== null && guard++ < 5000) {
-          matches.push(m);
-          if (!m[0]) re.lastIndex++;
-        }
+        while ((m = re.exec(s)) !== null && guard++ < 5000) { matches.push(m); if (!m[0]) re.lastIndex++; }
       } else {
-        var one = re.exec(text);
+        var one = re.exec(s);
         if (one) matches.push(one);
       }
-      if (!matches.length) { res.innerHTML = '<div class="tk-status">没有匹配</div>'; return; }
-      var html = '<div class="tk-status ok">匹配 ' + matches.length + ' 处</div><div class="tk-tags">';
+      tags.innerHTML = '';
+      if (!matches.length) { T.setStatus(st, '没有匹配'); T.setCopy(function () { return ''; }, null); return; }
+      T.setStatus(st, '匹配 ' + matches.length + ' 处', 'ok');
       matches.slice(0, 200).forEach(function (m) {
-        html += '<span class="tk-tag">' + T.esc(m[0] || '(空)') + '</span>';
+        tags.appendChild(T.h('span', { class: 'wb-tag' }, m[0] || '(空)'));
       });
-      if (matches.length > 200) html += '<span class="tk-tag">…其余 ' + (matches.length - 200) + ' 处</span>';
-      html += '</div>';
+      if (matches.length > 200) tags.appendChild(T.h('span', { class: 'wb-tag' }, '…其余 ' + (matches.length - 200) + ' 处'));
       if (matches[0].length > 1) {
-        html += '<div class="tk-sub">第一处分组：</div><div class="tk-tags">';
+        var sub = T.h('div', { class: 'wb-note' }, '第一处分组：');
         for (var k = 1; k < matches[0].length; k++)
-          html += '<span class="tk-tag">$' + k + ' = ' + T.esc(matches[0][k] == null ? '(未参与)' : matches[0][k]) + '</span>';
-        html += '</div>';
+          sub.appendChild(T.h('span', { class: 'wb-tag' }, '$' + k + ' = ' + (matches[0][k] == null ? '(未参与)' : matches[0][k])));
+        tags.appendChild(sub);
       }
-      res.innerHTML = html;
+      T.setCopy(function () { return matches.map(function (m) { return m[0]; }).join('\n'); }, null);
     }
     [pat, flags, ta].forEach(function (e) { e.addEventListener('input', run); });
-    run();
   };
 })(window.TOOL_FNS, window.TK);

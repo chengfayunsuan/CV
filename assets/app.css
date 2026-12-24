@@ -183,9 +183,11 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  cursor: default;
+  cursor: pointer;
 }
 .side-cat li a:hover { background: var(--card); color: var(--fg); }
+.side-cat li a.on { color: var(--accent); background: var(--card); font-weight: 500; }
+.side-cat h3.on + ul { display: block; }
 
 /* 主区 */
 .main { padding: 22px 28px 80px; min-width: 0; }

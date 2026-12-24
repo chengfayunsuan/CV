@@ -19,28 +19,55 @@ window.TOOL_FNS = window.TOOL_FNS || {};
   };
 
   F['http-status'] = function (root) {
-    var inp = T.h('input', { class: 'tk-input', placeholder: '输入状态码，如 404 或 1014', type: 'number' });
-    root.appendChild(inp);
-    var res = T.h('div', { class: 'tk-result' });
-    root.appendChild(res);
-    var list = T.h('div', { class: 'tk-hashes' });
-    Object.keys(STATUS).forEach(function (k) {
-      list.appendChild(T.h('div', { class: 'tk-hash-row', on: { click: function () { inp.value = k; run(); } } },
-        '<span>' + k + '</span><code>' + T.esc(STATUS[k]) + '</code>'));
-    });
+    var ctrl = T.panel('查状态码');
+    var inp = T.inp('输入状态码，如 404 或 1014');
+    inp.type = 'number';
+    ctrl.body.appendChild(inp);
+    root.appendChild(ctrl.el);
+
+    var out = T.panel('含义');
+    var res = T.h('div', { class: 'wb-result' });
+    out.body.appendChild(res);
+    root.appendChild(out.el);
+
+    var list = T.panel('全部状态码');
+    var kvs = T.rows();
+    list.body.appendChild(kvs.el);
+    root.appendChild(list.el);
+
     function run() {
       var k = inp.value.trim();
-      res.innerHTML = STATUS[k] ? '<b>' + k + '</b> ' + T.esc(STATUS[k]) : '<span class="tk-status">没有这个码</span>';
+      var v = STATUS[k];
+      res.innerHTML = v ? '<b>' + T.esc(k) + '</b> ' + T.esc(v) : '<span class="wb-note">没有这个码</span>';
+      T.setCopy(function () { return v ? k + ' ' + v : ''; }, null);
+    }
+    function fill() {
+      kvs.set(Object.keys(STATUS).map(function (k) { return [k, STATUS[k]]; }));
     }
     inp.addEventListener('input', run);
-    root.appendChild(list);
+    fill();
+    run();
   };
 
   F['cron-parser'] = function (root) {
-    var inp = T.h('input', { class: 'tk-input tk-big', placeholder: '例如 */5 * * * * 或 0 9 * * 1-5', spellcheck: 'false' });
-    root.appendChild(inp);
-    var res = T.h('div', { class: 'tk-regex-out' });
-    root.appendChild(res);
+    var ctrl = T.panel('Cron 表达式');
+    var bar = T.bar();
+    var inp = T.inp('例如 */5 * * * * 或 0 9 * * 1-5');
+    inp.style.fontSize = '15px';
+    var demo = T.btn('示例', function () { inp.value = '0 9 * * 1-5'; run(); });
+    bar.appendChild(inp);
+    bar.appendChild(demo);
+    ctrl.body.appendChild(bar);
+    ctrl.body.appendChild(T.note('5 个字段：分 时 日 月 周；* 每、*/n 每隔 n、a-b 范围、a,b 列举'));
+    root.appendChild(ctrl.el);
+
+    var out = T.panel('白话解释');
+    var res = T.h('div', { class: 'wb-result' });
+    var st = T.status();
+    out.body.appendChild(res);
+    out.body.appendChild(st);
+    root.appendChild(out.el);
+
     var names = ['分', '时', '日', '月', '周'];
     function part(v, i) {
       if (v === '*') return '每' + names[i];
@@ -52,26 +79,38 @@ window.TOOL_FNS = window.TOOL_FNS || {};
     }
     function run() {
       var p = inp.value.trim().split(/\s+/);
-      if (p.length !== 5) { res.innerHTML = '<div class="tk-status">需要 5 个字段：分 时 日 月 周</div>'; return; }
+      if (p.length !== 5) { res.innerHTML = ''; T.setStatus(st, '需要 5 个字段：分 时 日 月 周', 'err'); T.setCopy(function () { return ''; }, null); return; }
       var bad = p.some(function (x, i) {
         var max = [59, 23, 31, 12, 7][i];
         return !/^[\d*?,\-/]+$/.test(x) || x.split(/[,\-/]/).some(function (n) {
           return n !== '*' && n !== '?' && n !== '' && (Number(n) < 0 || Number(n) > max);
         });
       });
-      if (bad) { res.innerHTML = '<div class="tk-status err">有字段超出范围</div>'; return; }
-      res.innerHTML = '<div class="tk-status ok">' + p.map(part).join(' · ') + '</div>' +
-        '<div class="tk-sub">例：<code>*/5 * * * *</code> 每 5 分钟；<code>0 9 * * 1-5</code> 工作日 9 点</div>';
+      if (bad) { res.innerHTML = ''; T.setStatus(st, '有字段超出范围', 'err'); T.setCopy(function () { return ''; }, null); return; }
+      var text = p.map(part).join(' · ');
+      res.innerHTML = '<b>' + T.esc(text) + '</b>';
+      T.setStatus(st, '解析成功', 'ok');
+      T.setCopy(function () { return text; }, null);
     }
     inp.addEventListener('input', run);
+    run();
   };
 
   F['ua-parser'] = function (root) {
-    var box = T.io(root, { placeholder: '粘贴 User-Agent 字符串', outLabel: '解析结果 Output' });
-    box.output.readOnly = true;
+    var ctrl = T.panel('User-Agent');
+    var demo = T.smallBtn('copy', '填示例', function () {
+      box.setIn('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36');
+    });
+    ctrl.hd.appendChild(demo);
+    var box = T.io({ inLabel: 'UA 字符串', outLabel: '解析结果', placeholder: '粘贴 User-Agent' });
+    var st = T.status();
+    ctrl.body.appendChild(box.wrap);
+    ctrl.body.appendChild(st);
+    root.appendChild(ctrl.el);
+
     function run() {
       var s = box.input.value.trim();
-      if (!s) { box.output.value = ''; T.clear(box.status); return; }
+      if (!s) { box.setOut(''); T.setStatus(st, ''); T.setCopy(function () { return ''; }, null); return; }
       var browser = '未知';
       var bRules = [
         [/Edg\/([\d.]+)/, 'Edge'], [/OPR\/([\d.]+)/, 'Opera'],
@@ -95,8 +134,10 @@ window.TOOL_FNS = window.TOOL_FNS || {};
       }
       var device = /Mobile/i.test(s) ? '手机' : /Tablet|iPad/i.test(s) ? '平板' : '桌面';
       var bot = /bot|spider|crawler|curl|wget/i.test(s) ? '是' : '否';
-      box.output.value = '浏览器：' + browser + '\n系统：' + os + '\n设备：' + device + '\n爬虫：' + bot;
-      T.ok(box.status);
+      var out = '浏览器：' + browser + '\n系统：' + os + '\n设备：' + device + '\n爬虫：' + bot;
+      box.setOut(out);
+      T.setStatus(st, '已解析', 'ok');
+      T.setCopy(function () { return out; }, null);
     }
     box.input.addEventListener('input', run);
   };
