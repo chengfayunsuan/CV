@@ -2,41 +2,45 @@
    分组 { name 中文名, en 英文名, icon 图标名, tools: [...] }
    工具 { name 中文名, en 英文名, desc 中文说明, descEn 英文说明 }
    icon 可用：code / net / math / convert / text / color / lock / key / braces
+   这里收的都是纯浏览器本地能跑的，不依赖后端、外部 API 或第三方库。
    说明写人话，一句就够，别堆形容词。 */
 
 window.TOOLS = {
-  updated: "",
+  updated: "2026-12-24",
   groups: [
     {
-      name: "开发工具",
-      en: "Developer tools",
-      icon: "code",
+      name: "编码与格式化",
+      en: "Encoding & formatting",
+      icon: "braces",
       tools: [
-        { name: "令牌生成器", en: "Token generator", desc: "生成随机字符串，可选大小写、数字、符号", descEn: "Random strings with customizable character sets" },
-        { name: "哈希文本", en: "Hash text", desc: "MD5、SHA1、SHA256、SHA512 等", descEn: "MD5, SHA1, SHA256, SHA512 and more" },
-        { name: "Bcrypt", en: "Bcrypt", desc: "用 bcrypt 对文本做哈希和比对", descEn: "Hash and compare text using bcrypt" },
-        { name: "UUID 生成器", en: "UUIDs generator", desc: "批量生成 UUID v4", descEn: "Generate universally unique identifiers" },
-        { name: "UID 生成器", en: "UID generator", desc: "生成短随机 ID", descEn: "Generate random short IDs" },
-        { name: "加密 / 解密文本", en: "Encrypt / decrypt text", desc: "对称加密一段文字", descEn: "Encrypt and decrypt text" },
-        { name: "Hmac 生成器", en: "Hmac generator", desc: "计算基于密钥的 Hmac 摘要", descEn: "Compute keyed Hmac hashes" },
-        { name: "密码短语生成器", en: "Passphrase generator", desc: "用单词拼一串好记的密码", descEn: "Generate memorable passphrases" },
-        { name: "JSON 格式化", en: "JSON pretty and format", desc: "把 JSON 排整齐或压缩", descEn: "Pretty-print or minify JSON" },
-        { name: "正则测试", en: "Regex tester", desc: "在线试正则表达式并看匹配", descEn: "Test regular expressions live" },
-        { name: "Base64 编解码", en: "Base64 encode / decode", desc: "文本和 Base64 互转", descEn: "Convert text to and from Base64" },
-        { name: "JWT 解析", en: "JWT decoder", desc: "解开 JWT 的 header 和 payload", descEn: "Inspect JWT header and payload" }
+        { name: "JSON 格式化", en: "JSON formatter", desc: "把 JSON 排整齐或压成一行，顺带校验", descEn: "Pretty-print, minify and validate JSON" },
+        { name: "Base64 编解码", en: "Base64 encode / decode", desc: "文本和 Base64 互转，支持中文", descEn: "Convert text to and from Base64, Unicode safe" },
+        { name: "URL 编解码", en: "URL encode / decode", desc: "处理百分号编码和查询参数", descEn: "Encode and decode URL components" },
+        { name: "HTML 转义", en: "HTML escape / unescape", desc: "< > & 引号和实体互转", descEn: "Convert special characters to entities and back" }
       ]
     },
     {
-      name: "网络",
-      en: "Network",
-      icon: "net",
+      name: "文本处理",
+      en: "Text",
+      icon: "text",
       tools: [
-        { name: "IPv4 子网计算", en: "IPv4 subnet calculator", desc: "算网段、掩码、可用主机数", descEn: "Compute subnet, mask and usable hosts" },
-        { name: "IPv4 地址转换", en: "IPv4 address converter", desc: "在十进制、二进制、十六进制之间转", descEn: "Convert between IP notations" },
-        { name: "IPv4 范围展开", en: "IPv4 range expander", desc: "把 CIDR 展开成地址列表", descEn: "Expand a CIDR range into addresses" },
-        { name: "MAC 地址查询", en: "MAC address lookup", desc: "查 MAC 的厂商归属", descEn: "Look up a MAC vendor" },
-        { name: "MAC 地址生成", en: "MAC address generator", desc: "生成随机 MAC 地址", descEn: "Generate random MAC addresses" },
-        { name: "IPv6 地址生成", en: "IPv6 address generator", desc: "生成随机 IPv6 地址", descEn: "Generate random IPv6 addresses" }
+        { name: "大小写转换", en: "Case converter", desc: "转驼峰、下划线、全大写、全小写等", descEn: "Convert between camelCase, snake_case and more" },
+        { name: "按行去重", en: "Line deduplicator", desc: "去掉重复的行，保留顺序", descEn: "Remove duplicate lines while keeping order" },
+        { name: "字数统计", en: "Word & char counter", desc: "数字数、字符、行数、字节", descEn: "Count words, characters, lines and bytes" },
+        { name: "文本对比", en: "Text diff", desc: "逐行标出两段文字的差异", descEn: "Compare two texts line by line" },
+        { name: "正则测试", en: "Regex tester", desc: "实时试正则，高亮匹配和分组", descEn: "Test regular expressions with live matches" }
+      ]
+    },
+    {
+      name: "加密与标识",
+      en: "Crypto & IDs",
+      icon: "lock",
+      tools: [
+        { name: "哈希文本", en: "Hash text", desc: "MD5、SHA-1、SHA-256、SHA-512", descEn: "Compute MD5, SHA-1, SHA-256 and SHA-512" },
+        { name: "Hmac 生成", en: "Hmac generator", desc: "带密钥的哈希，选算法填密钥", descEn: "Compute keyed Hmac with a chosen algorithm" },
+        { name: "密码生成", en: "Password generator", desc: "随机密码，可选长度和字符类型", descEn: "Generate random passwords with custom rules" },
+        { name: "UUID 生成", en: "UUID generator", desc: "批量生成 UUID v4", descEn: "Generate UUID v4 identifiers" },
+        { name: "JWT 解析", en: "JWT decoder", desc: "解开 header 和 payload 看内容，不验签", descEn: "Inspect JWT header and payload without verifying" }
       ]
     },
     {
@@ -44,41 +48,32 @@ window.TOOLS = {
       en: "Converters",
       icon: "convert",
       tools: [
-        { name: "JSON 转 CSV", en: "JSON to CSV", desc: "把 JSON 数组导出成表格", descEn: "Turn a JSON array into CSV" },
-        { name: "XML 格式化", en: "XML formatter", desc: "缩进和校验 XML", descEn: "Indent and validate XML" },
-        { name: "YAML 格式化", en: "YAML formatter", desc: "缩进 YAML，转 JSON", descEn: "Indent YAML and convert to JSON" },
-        { name: "SQL 格式化", en: "SQL formatter", desc: "把 SQL 语句排整齐", descEn: "Pretty-print SQL queries" },
-        { name: "URL 编解码", en: "URL encoder / decoder", desc: "处理百分号编码", descEn: "Encode and decode URL components" }
+        { name: "时间戳转换", en: "Timestamp converter", desc: "Unix 时间戳和日期互转", descEn: "Convert between Unix timestamps and dates" },
+        { name: "进制转换", en: "Number base converter", desc: "二、八、十、十六进制互转", descEn: "Convert between binary, octal, decimal and hex" },
+        { name: "颜色转换", en: "Color converter", desc: "HEX、RGB、HSL 互转", descEn: "Convert between HEX, RGB and HSL" },
+        { name: "JSON 转 CSV", en: "JSON to CSV", desc: "把对象数组导成表格", descEn: "Turn an array of objects into CSV" },
+        { name: "单位换算", en: "Unit converter", desc: "长度、重量、温度、存储单位换算", descEn: "Convert length, weight, temperature and data units" }
       ]
     },
     {
-      name: "文本",
-      en: "Text",
-      icon: "text",
-      tools: [
-        { name: "大小写转换", en: "Case converter", desc: "转驼峰、下划线、全大写等", descEn: "Convert between casing styles" },
-        { name: "文本对比", en: "Text diff", desc: "看两段文字差在哪", descEn: "Compare two blocks of text" },
-        { name: "字数统计", en: "Word counter", desc: "数字数、字符、行数", descEn: "Count words, characters and lines" },
-        { name: "文本去重", en: "Text deduplicator", desc: "按行去掉重复", descEn: "Remove duplicate lines" }
-      ]
-    },
-    {
-      name: "数学",
-      en: "Math",
+      name: "计算",
+      en: "Calculators",
       icon: "math",
       tools: [
-        { name: "数学表达式", en: "Math evaluator", desc: "算一串表达式", descEn: "Evaluate a math expression" },
-        { name: "进制转换", en: "Number base converter", desc: "二、八、十、十六进制互转", descEn: "Convert between number bases" },
-        { name: "百分比计算", en: "Percentage calculator", desc: "算占比、增减百分比", descEn: "Compute percentages and changes" }
+        { name: "数学表达式", en: "Math evaluator", desc: "算一串带括号的表达式", descEn: "Evaluate a math expression" },
+        { name: "百分比计算", en: "Percentage calculator", desc: "算占比、增减百分比、原价折扣", descEn: "Compute percentages, changes and discounts" },
+        { name: "日期天数差", en: "Date difference", desc: "算两个日期之间差多少天", descEn: "Count the days between two dates" },
+        { name: "BMI 计算", en: "BMI calculator", desc: "按身高体重算体质指数", descEn: "Calculate body mass index from height and weight" }
       ]
     },
     {
-      name: "颜色",
-      en: "Color",
-      icon: "color",
+      name: "速查",
+      en: "Reference",
+      icon: "code",
       tools: [
-        { name: "颜色转换", en: "Color converter", desc: "HEX、RGB、HSL 互转", descEn: "Convert between HEX, RGB and HSL" },
-        { name: "配色生成", en: "Color palette generator", desc: "从一个颜色生成一组搭配", descEn: "Generate a palette from one color" }
+        { name: "HTTP 状态码", en: "HTTP status codes", desc: "查 200、404、500 这些码是什么意思", descEn: "Look up what an HTTP status code means" },
+        { name: "Cron 表达式", en: "Cron parser", desc: "把定时表达式翻成人话", descEn: "Explain a cron schedule in plain language" },
+        { name: "User-Agent 解析", en: "User-Agent parser", desc: "拆出浏览器、系统、设备信息", descEn: "Break down browser, OS and device from a UA string" }
       ]
     }
   ]
