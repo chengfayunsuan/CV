@@ -1,131 +1,92 @@
 (function () {
-  var data = window.NAV;
-  var logos = window.LOGOS || {};
-  var app = document.getElementById('app');
-  var side = document.getElementById('side');
-  var q = document.getElementById('q');
+  var data = window.NAV || { groups: [] };
+  var groups = data.groups || [];
+  var tabsEl = document.getElementById('tabs');
+  var gridEl = document.getElementById('grid');
   var countEl = document.getElementById('count');
-  var obs = null;
+  var q = document.getElementById('q');
+  var themeBtn = document.getElementById('theme');
+
+  var activeTab = '全部';
+  var keyword = '';
+
+  var SUN = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  var MOON = '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 
   function esc(s) {
-    return String(s).replace(/[&<>"]/g, function (c) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
     });
   }
 
-  function hostOf(url) {
-    try { return new URL(url).hostname; } catch (e) { return ''; }
+  /* 主题 */
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    themeBtn.innerHTML = t === 'dark' ? SUN : MOON;
+    try { localStorage.setItem('cv-theme', t); } catch (e) {}
   }
+  var saved;
+  try { saved = localStorage.getItem('cv-theme'); } catch (e) {}
+  setTheme(saved === 'light' ? 'light' : 'dark');
+  themeBtn.addEventListener('click', function () {
+    setTheme(document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
 
-  /* 站点卡：图标有就显示，没有就露出首字母（::before 垫在底下） */
   function card(s) {
-    var host = hostOf(s.url);
-    var file = logos[host];
-    var initial = (s.name || '?').slice(0, 1);
-
+    var icon = s.logo
+      ? '<img src="assets/logos/' + esc(s.logo) + '" alt="" loading="lazy" onerror="this.parentNode.classList.remove(\'has-img\');this.remove()">'
+      : '';
     return '<a class="card" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(s.desc || '') + '">' +
-      '<span class="ic" data-l="' + esc(initial) + '">' +
-        (file ? '<img src="assets/logos/' + esc(file) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
-      '</span>' +
+      '<span class="ic' + (s.logo ? ' has-img' : '') + '">' + icon + esc((s.name || '?').slice(0, 1)) + '</span>' +
       '<span class="tx"><b>' + esc(s.name) + '</b><i>' + esc(s.desc || '') + '</i></span>' +
     '</a>';
   }
 
-  function render(groups, keyword) {
+  function buildTabs() {
+    var names = ['全部'].concat(groups.map(function (g) { return g.name; }));
+    tabsEl.innerHTML = names.map(function (n) {
+      return '<button type="button" data-tab="' + esc(n) + '"' + (n === activeTab ? ' class="on"' : '') + '>' + esc(n) + '</button>';
+    }).join('');
+  }
+
+  function render() {
+    var k = keyword.trim().toLowerCase();
     var html = '';
     var total = 0;
-    var gi = 0;
 
     groups.forEach(function (g) {
-      var count = 0;
-      var body = '';
-
-      (g.subs || []).forEach(function (sub) {
-        if (!sub.sites || !sub.sites.length) return;
-        count += sub.sites.length;
-        body += '<h3 class="sub">' + esc(sub.name) + '</h3><div class="grid">';
-        sub.sites.forEach(function (s) { body += card(s); });
-        body += '</div>';
+      if (activeTab !== '全部' && g.name !== activeTab) return;
+      var sites = (g.sites || []).filter(function (s) {
+        if (!k) return true;
+        return (s.name + ' ' + (s.desc || '') + ' ' + (s.url || '')).toLowerCase().indexOf(k) > -1;
       });
-
-      if (!count) return;
-      total += count;
-
-      html += '<section class="grp" id="g' + gi + '">' +
-        '<h2><span>' + esc(g.name) + '</span>' +
-        (g.note ? '<em>' + esc(g.note) + '</em>' : '') +
-        '<u>' + count + '</u></h2>' + body + '</section>';
-      gi++;
+      if (!sites.length) return;
+      total += sites.length;
+      html += '<section class="grp"><h2><span>' + esc(g.name) + '</span><u>' + sites.length + '</u></h2><div class="grid">';
+      sites.forEach(function (s) { html += card(s); });
+      html += '</div></section>';
     });
 
     if (!total) {
-      html = '<p class="empty">没搜到 <b>' + esc(keyword) + '</b>。要么它不在这，要么我还没收。</p>';
+      html = groups.length
+        ? '<div class="empty"><b>没找到</b>换个词试试，或者它还没收进来。</div>'
+        : '<div class="empty"><b>这里还空着</b>往 <code>data/sites.js</code> 里加一条就出来了。</div>';
     }
 
-    app.innerHTML = html;
-    countEl.textContent = keyword
-      ? '搜到 ' + total + ' 个'
-      : '共 ' + total + ' 个站 · 更新于 ' + data.updated;
-
-    buildSide(groups);
-    watchScroll();
+    gridEl.innerHTML = html;
+    countEl.textContent = (k ? '搜到 ' : '共 ') + total + ' 个' +
+      (data.updated ? ' · 更新于 ' + data.updated : '');
   }
 
-  /* 侧栏只放一级分类，点击滚到对应段落 */
-  function buildSide(groups) {
-    var html = '';
-    var n = 0;
+  tabsEl.addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    activeTab = b.getAttribute('data-tab');
+    buildTabs();
+    render();
+  });
 
-    groups.forEach(function (g) {
-      var has = (g.subs || []).some(function (sub) { return sub.sites && sub.sites.length; });
-      if (!has) return;
-      html += '<a href="#g' + n + '" data-g="g' + n + '">' + esc(g.name) + '</a>';
-      n++;
-    });
-
-    side.innerHTML = html ? '<nav>' + html + '</nav>' : '';
-  }
-
-  function watchScroll() {
-    if (obs) obs.disconnect();
-    if (!window.IntersectionObserver) return;
-
-    obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        var links = side.querySelectorAll('a');
-        for (var i = 0; i < links.length; i++) {
-          links[i].classList.toggle('on', links[i].getAttribute('data-g') === e.target.id);
-        }
-      });
-    }, { rootMargin: '-70px 0px -68% 0px' });
-
-    var secs = app.querySelectorAll('section.grp');
-    for (var i = 0; i < secs.length; i++) obs.observe(secs[i]);
-  }
-
-  function filter(keyword) {
-    var k = keyword.trim().toLowerCase();
-    if (!k) return render(data.groups, '');
-
-    render(data.groups.map(function (g) {
-      return {
-        name: g.name,
-        note: g.note,
-        subs: (g.subs || []).map(function (sub) {
-          return {
-            name: sub.name,
-            sites: (sub.sites || []).filter(function (s) {
-              var hay = s.name + ' ' + (s.desc || '') + ' ' + s.url + ' ' + (s.tags || []).join(' ');
-              return hay.toLowerCase().indexOf(k) > -1;
-            })
-          };
-        })
-      };
-    }), keyword);
-  }
-
-  q.addEventListener('input', function () { filter(q.value); });
+  q.addEventListener('input', function () { keyword = q.value; render(); });
 
   document.addEventListener('keydown', function (e) {
     if (e.key === '/' && document.activeElement !== q) {
@@ -135,20 +96,12 @@
     }
     if (e.key === 'Escape' && document.activeElement === q) {
       q.value = '';
-      filter('');
+      keyword = '';
+      render();
       q.blur();
     }
   });
 
-  /* 侧栏点击用平滑滚动，不写进 URL，避免刷新后乱跳 */
-  side.addEventListener('click', function (e) {
-    var a = e.target.closest('a');
-    if (!a) return;
-    var target = document.getElementById(a.getAttribute('data-g'));
-    if (!target) return;
-    e.preventDefault();
-    window.scrollTo({ top: target.offsetTop - 64, behavior: 'smooth' });
-  });
-
-  render(data.groups, '');
+  buildTabs();
+  render();
 })();

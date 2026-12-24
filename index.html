@@ -1,35 +1,37 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>chengfa.cv · 网址清单</title>
-<meta name="description" content="一份手动维护的网址清单。收的都是我自己在用的，每个写一句它适合干什么。">
+<title>chengfa.cv</title>
+<meta name="description" content="一份自己维护的工具与网址清单。">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/app.css">
+<link rel="stylesheet" href="assets/app.css?v=1">
 </head>
 <body>
 
-<header class="bar">
-  <a class="brand" href="/">chengfa<span>.cv</span></a>
-  <div class="search">
-    <input id="q" type="search" placeholder="搜站名、描述、标签" autocomplete="off" spellcheck="false" aria-label="搜索站点">
-    <kbd>/</kbd>
+<header class="head">
+  <div class="head-in">
+    <a class="brand" href="/">chengfa<span>.cv</span></a>
+    <div class="search">
+      <input id="q" type="search" placeholder="搜名称、说明、网址" autocomplete="off" spellcheck="false" aria-label="搜索">
+      <kbd>/</kbd>
+    </div>
+    <button class="theme" id="theme" type="button" title="切换明暗" aria-label="切换明暗"></button>
   </div>
 </header>
 
-<div class="wrap">
-  <aside class="side" id="side"></aside>
-  <main id="app"></main>
+<div class="main">
+  <nav class="tabs" id="tabs"></nav>
+  <div id="grid"></div>
 </div>
 
 <footer class="foot">
   <span id="count"></span>
-  <span>死链、漏站、建议：support@chengfa.org</span>
+  <span>死链、漏站：support@chengfa.org</span>
 </footer>
 
-<script src="data/sites.js"></script>
-<script src="data/logos.js"></script>
-<script src="assets/app.js"></script>
+<script src="data/sites.js?v=1"></script>
+<script src="assets/app.js?v=1"></script>
 </body>
 </html>
