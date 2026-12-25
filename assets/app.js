@@ -1,7 +1,9 @@
 (function () {
   var data = window.TOOLS || { groups: [] };
   var groups = data.groups || [];
-  var sideEl = document.getElementById('side');
+  var sideWrap = document.getElementById('side');
+  var sideEl = document.getElementById('side-list');
+  var indEl = document.getElementById('side-ind');
   var gridEl = document.getElementById('grid');
   var countEl = document.getElementById('count');
   var secName = document.getElementById('sec-name');
@@ -68,13 +70,21 @@
     }
   });
 
+  function pop(el) {
+    if (!el) return;
+    el.classList.remove('pop');
+    void el.offsetWidth;
+    el.classList.add('pop');
+  }
+
   function toggleFav(t) {
     var i = favs.indexOf(t.id);
     if (i < 0) favs.push(t.id); else favs.splice(i, 1);
     saveFavs();
     favBtn.classList.toggle('on', isFav(t));
     var hb = toolview.querySelector('.wb-fav');
-    if (hb) hb.classList.toggle('on', isFav(t));
+    if (hb) { hb.classList.toggle('on', isFav(t)); pop(hb); }
+    pop(favBtn);
     if (favOnly && homeview.hidden === false) render();
   }
 
@@ -91,11 +101,31 @@
       html += '</ul></div>';
     });
     sideEl.innerHTML = html;
+    moveInd();
   }
 
-  function card(t, g) {
+  var indInit = false;
+  function moveInd() {
+    var on = sideEl.querySelector('li a.on') || sideEl.querySelector('h3.on');
+    if (!on) { indEl.classList.remove('ready'); return; }
+    var host = sideWrap.getBoundingClientRect();
+    var r = on.getBoundingClientRect();
+    var y = r.top - host.top + sideWrap.scrollTop;
+    if (!indInit) {
+      indEl.classList.add('no-anim');
+      indInit = true;
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { indEl.classList.remove('no-anim'); });
+      });
+    }
+    indEl.style.height = r.height + 'px';
+    indEl.style.transform = 'translateY(' + y + 'px)';
+    indEl.classList.add('ready');
+  }
+
+  function card(t, g, i) {
     var f = isFav(t);
-    return '<div class="tool" data-id="' + esc(t.id) + '">' +
+    return '<div class="tool" data-id="' + esc(t.id) + '" style="--i:' + Math.min(i || 0, 12) + '">' +
       '<button class="fav-btn' + (f ? ' on' : '') + '" type="button" data-fav="' + esc(t.id) + '" title="收藏">' + ico('heart') + '</button>' +
       '<div class="tool-top"><div class="tool-ic">' + ico(g.icon) + '</div>' +
       '<div class="tool-name"><b>' + esc(t.name) + '</b><span>' + esc(t.en || '') + '</span></div></div>' +
@@ -103,7 +133,8 @@
     '</div>';
   }
 
-  function render() {
+  function render(enter) {
+    gridEl.classList.toggle('no-enter', enter === false);
     var k = keyword.trim().toLowerCase();
     var html = '';
     var total = 0;
@@ -122,7 +153,7 @@
           (g.en ? '<em>' + esc(g.en) + '</em>' : '') + '<u>' + tools.length + '</u></div>';
       }
       html += '<div class="grid">';
-      tools.forEach(function (t) { html += card(t, g); });
+      tools.forEach(function (t, idx) { html += card(t, g, idx); });
       html += '</div>';
     });
 
@@ -155,6 +186,7 @@
     if (f) {
       toggleFavById(f.getAttribute('data-fav'));
       f.classList.toggle('on', isFavById(f.getAttribute('data-fav')));
+      pop(f);
       if (favOnly) render();
       return;
     }
@@ -169,7 +201,7 @@
     saveFavs();
   }
 
-  q.addEventListener('input', function () { keyword = q.value; render(); });
+  q.addEventListener('input', function () { keyword = q.value; render(false); });
 
   document.addEventListener('keydown', function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
@@ -267,6 +299,7 @@
     }
   }
   window.addEventListener('hashchange', route);
+  window.addEventListener('resize', moveInd);
 
   buildSide();
   render();
