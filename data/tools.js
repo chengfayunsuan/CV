@@ -5,7 +5,7 @@
    这里收的都是纯浏览器本地能跑的，不依赖后端、外部 API 或第三方库。 */
 
 window.TOOLS = {
-  updated: "2026-12-24",
+  updated: "2026-12-31",
   groups: [
     {
       id: "encoding",
@@ -29,7 +29,8 @@ window.TOOLS = {
         { id: "line-dedup", name: "按行去重", en: "Line deduplicator", desc: "去掉重复的行，保留顺序", descEn: "Remove duplicate lines while keeping order" },
         { id: "word-counter", name: "字数统计", en: "Word & char counter", desc: "数字数、字符、行数、字节", descEn: "Count words, characters, lines and bytes" },
         { id: "text-diff", name: "文本对比", en: "Text diff", desc: "逐行标出两段文字的差异", descEn: "Compare two texts line by line" },
-        { id: "regex-tester", name: "正则测试", en: "Regex tester", desc: "实时试正则，高亮匹配和分组", descEn: "Test regular expressions with live matches" }
+        { id: "regex-tester", name: "正则测试", en: "Regex tester", desc: "实时试正则，高亮匹配和分组", descEn: "Test regular expressions with live matches" },
+        { id: "width-convert", name: "全角半角互转", en: "Full / half width", desc: "全角和半角字符一键互转", descEn: "Convert between full-width and half-width characters" }
       ]
     },
     {
@@ -67,7 +68,8 @@ window.TOOLS = {
         { id: "math-eval", name: "数学表达式", en: "Math evaluator", desc: "算一串带括号的表达式", descEn: "Evaluate a math expression" },
         { id: "percentage", name: "百分比计算", en: "Percentage calculator", desc: "算占比、增减百分比、原价折扣", descEn: "Compute percentages, changes and discounts" },
         { id: "date-diff", name: "日期天数差", en: "Date difference", desc: "算两个日期之间差多少天", descEn: "Count the days between two dates" },
-        { id: "bmi", name: "BMI 计算", en: "BMI calculator", desc: "按身高体重算体质指数", descEn: "Calculate body mass index from height and weight" }
+        { id: "bmi", name: "BMI 计算", en: "BMI calculator", desc: "按身高体重算体质指数", descEn: "Calculate body mass index from height and weight" },
+        { id: "random-pick", name: "随机数 / 抽签", en: "Random & picker", desc: "生成随机数，或从名单里抽一个", descEn: "Generate random numbers or draw from a list" }
       ]
     },
     {
@@ -79,6 +81,27 @@ window.TOOLS = {
         { id: "http-status", name: "HTTP 状态码", en: "HTTP status codes", desc: "查 200、404、500 这些码是什么意思", descEn: "Look up what an HTTP status code means" },
         { id: "cron-parser", name: "Cron 表达式", en: "Cron parser", desc: "把定时表达式翻成人话", descEn: "Explain a cron schedule in plain language" },
         { id: "ua-parser", name: "User-Agent 解析", en: "User-Agent parser", desc: "拆出浏览器、系统、设备信息", descEn: "Break down browser, OS and device from a UA string" }
+      ]
+    },
+    {
+      id: "timer",
+      name: "计时",
+      en: "Timers",
+      icon: "clock",
+      tools: [
+        { id: "pomodoro", name: "番茄钟", en: "Pomodoro", desc: "专注 25 分钟、休息 5 分钟，到点提醒", descEn: "Focus and break intervals with an alert" },
+        { id: "countdown", name: "倒计时", en: "Countdown", desc: "设一个时长，倒数到零响一下", descEn: "Count down from a chosen duration" },
+        { id: "stopwatch", name: "秒表", en: "Stopwatch", desc: "计时、分段记 lap", descEn: "Time elapsed and record splits" }
+      ]
+    },
+    {
+      id: "image",
+      name: "图片",
+      en: "Images",
+      icon: "image",
+      tools: [
+        { id: "image-compress", name: "图片压缩", en: "Image compressor", desc: "选格式和质量，本地压缩后下载", descEn: "Resize and compress locally, then download" },
+        { id: "image-base64", name: "图片转 Base64", en: "Image to Base64", desc: "本地转 Data URL，顺带预览", descEn: "Convert to a Data URL with preview" }
       ]
     }
   ]

@@ -229,4 +229,36 @@ window.TOOL_FNS = window.TOOL_FNS || {};
     }
     [pat, flags, ta].forEach(function (e) { e.addEventListener('input', run); });
   };
+
+  F['width-convert'] = function (root) {
+    var ctrl = T.panel('转换方向');
+    var bar = T.bar();
+    var mode = 'half';
+    bar.appendChild(T.seg([['half', '全角 → 半角'], ['full', '半角 → 全角']], function (v) { mode = v; run(); }));
+    bar.appendChild(T.btn('填示例', function () { box.setIn('ＡＢＣ １２３！　你好，chengfa.cv'); }));
+    ctrl.body.appendChild(bar);
+    ctrl.body.appendChild(T.note('只转换 ASCII 字符和空格，汉字不动；全角空格 U+3000 与半角空格互转'));
+
+    var box = T.io({ inLabel: '原文', outLabel: '结果', placeholder: '输入文字' });
+    var st = T.status();
+    root.appendChild(ctrl.el);
+    root.appendChild(box.wrap);
+    root.appendChild(st);
+
+    function toHalf(s) {
+      return s.replace(/[\uFF01-\uFF5E]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFEE0); })
+        .replace(/\u3000/g, ' ');
+    }
+    function toFull(s) {
+      return s.replace(/[\x21-\x7E]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) + 0xFEE0); })
+        .replace(/ /g, '\u3000');
+    }
+    function run() {
+      var out = (mode === 'full' ? toFull : toHalf)(box.input.value);
+      box.setOut(out);
+      T.setCopy(function () { return out; }, null);
+      T.setStatus(st, box.input.value ? '已转换' : '', 'ok');
+    }
+    box.input.addEventListener('input', run);
+  };
 })(window.TOOL_FNS, window.TK);

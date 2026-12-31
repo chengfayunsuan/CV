@@ -241,6 +241,72 @@
 
 .wb-err { padding: 24px; text-align: center; color: var(--heart); font-size: 13px; }
 
+/* 计时器大号读数 */
+.wb-timer {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 62px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: var(--fg);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  padding: 18px 0 8px;
+}
+
+/* 滑块与数值 */
+.wb-range { flex: 1; min-width: 120px; accent-color: var(--accent); }
+.wb-val { flex: none; width: 40px; font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; }
+
+/* 分段记录 */
+.wb-laps { display: flex; flex-direction: column; gap: 6px; }
+.wb-lap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12.5px;
+}
+.wb-lap b { font-family: ui-monospace, Consolas, monospace; font-size: 14px; font-variant-numeric: tabular-nums; }
+.wb-lap-add { margin-left: auto; color: var(--faint); font-family: ui-monospace, Consolas, monospace; }
+
+/* 图片拖拽区 */
+.wb-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 130px;
+  padding: 20px;
+  border: 1.5px dashed var(--border-2);
+  border-radius: 8px;
+  background: var(--bg);
+  cursor: pointer;
+  transition: border-color .16s, background .16s;
+}
+.wb-drop:hover, .wb-drop.over { border-color: var(--accent); background: var(--card-hi); }
+.wb-drop-hint { font-size: 13px; color: var(--dim); text-align: center; word-break: break-all; }
+
+/* 图片预览与结果 */
+.wb-img-out { display: flex; align-items: flex-start; gap: 18px; }
+.wb-img-prev {
+  flex: none;
+  max-width: 240px;
+  max-height: 180px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  object-fit: contain;
+  background: var(--bg);
+}
+.wb-img-prev:not([src]) { display: none; }
+.wb-img-meta { font-size: 12.5px; line-height: 1.9; color: var(--dim); }
+.wb-img-meta b { color: var(--accent); font-size: 15px; }
+.wb-img-out .wb-btn { margin-top: 12px; }
+
 @media (max-width: 720px) {
   .wb-head-act { position: static; margin-top: 14px; }
   .wb-io { grid-template-columns: 1fr; }
