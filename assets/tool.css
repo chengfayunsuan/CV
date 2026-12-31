@@ -307,6 +307,22 @@
 .wb-img-meta b { color: var(--accent); font-size: 15px; }
 .wb-img-out .wb-btn { margin-top: 12px; }
 
+/* 批量文件结果列表 */
+.wb-file-list { display: flex; flex-direction: column; gap: 6px; }
+.wb-file {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 12.5px;
+}
+.wb-file-n { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fg); }
+.wb-file-s { color: var(--dim); font-variant-numeric: tabular-nums; }
+.wb-file a.wb-mini { text-decoration: none; color: var(--accent); }
+
 @media (max-width: 720px) {
   .wb-head-act { position: static; margin-top: 14px; }
   .wb-io { grid-template-columns: 1fr; }

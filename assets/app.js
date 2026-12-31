@@ -271,7 +271,7 @@
 
     var body = document.getElementById('wb-body');
     if (loaded[g.id]) { runTool(g, t, body); return; }
-    loadScript('tools/' + g.id + '.js?v=3').then(function () {
+    loadScript('tools/' + g.id + '.js?v=4').then(function () {
       loaded[g.id] = true;
       runTool(g, t, body);
     }).catch(function () {

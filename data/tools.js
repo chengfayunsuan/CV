@@ -103,6 +103,19 @@ window.TOOLS = {
         { id: "image-compress", name: "图片压缩", en: "Image compressor", desc: "选格式和质量，本地压缩后下载", descEn: "Resize and compress locally, then download" },
         { id: "image-base64", name: "图片转 Base64", en: "Image to Base64", desc: "本地转 Data URL，顺带预览", descEn: "Convert to a Data URL with preview" }
       ]
+    },
+    {
+      id: "transcode",
+      name: "文件转码",
+      en: "Conversion",
+      icon: "convert",
+      tools: [
+        { id: "image-format", name: "图片格式互转", en: "Image format", desc: "多张图批量转 JPEG / PNG / WebP", descEn: "Batch convert images between JPEG, PNG and WebP" },
+        { id: "svg-to-png", name: "SVG 转 PNG", en: "SVG to PNG", desc: "填 SVG 代码或选文件，导出 PNG", descEn: "Render SVG code or a file to PNG" },
+        { id: "video-frame", name: "视频抽帧", en: "Video frame", desc: "从本地视频截取一帧存成图片", descEn: "Grab a frame from a local video as an image" },
+        { id: "audio-to-wav", name: "音频转 WAV", en: "Audio to WAV", desc: "mp3 / m4a / ogg 等解码成 WAV 下载", descEn: "Decode audio to a downloadable WAV" },
+        { id: "doc-convert", name: "文档格式互转", en: "Document convert", desc: "Markdown、CSV、JSON、纯文本互转", descEn: "Convert between Markdown, CSV, JSON and plain text" }
+      ]
     }
   ]
 };
